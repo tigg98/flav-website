@@ -39,14 +39,14 @@ const consumerTiers = [
     },
     {
         name: "Lifetime",
-        price: "$24.99",
+        price: "$59.99",
         period: " once",
         tagline: "Every Flav+ feature. One payment, forever.",
         features: [
             "All Flav+ features, forever",
             "Every future Flav+ feature included",
             "No subscription, no renewals",
-            "Pays for itself in 5 months",
+            "Two years of annual — then free forever",
         ],
         cta: "Get Lifetime",
         href: APP_STORE_URL,
