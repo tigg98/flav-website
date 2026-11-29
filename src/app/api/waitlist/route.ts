@@ -9,11 +9,50 @@ function generateReferralCode(): string {
     return crypto.randomBytes(4).toString('hex'); // 8-char hex code
 }
 
+// New signups, and so welcome emails, allowed per rolling 24 hours for the whole site.
+const DAILY_SIGNUP_CAP = 50;
+
+// One plain mailbox: letters, digits and . _ + - before the @, then a normal domain.
+// No spaces, commas, quotes or angle brackets, so it cannot carry a second recipient.
+const EMAIL_PATTERN = /^[a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/;
+
+function parseEmail(input: unknown): string | null {
+    if (typeof input !== 'string') return null;
+    // Lower case, so one mailbox cannot sign up again under a different spelling.
+    const email = input.trim().toLowerCase();
+    if (email.length > 254 || email.indexOf('@') > 64) return null;
+    return EMAIL_PATTERN.test(email) ? email : null;
+}
+
+// Referral codes are the 8 hex characters made by generateReferralCode().
+function parseReferralCode(input: unknown): string | null {
+    return typeof input === 'string' && /^[0-9a-f]{8}$/.test(input) ? input : null;
+}
+
+// Campaign tags are optional short labels. Anything else is dropped.
+function parseTag(input: unknown): string | null {
+    return typeof input === 'string' && input.length > 0 && input.length <= 100 ? input : null;
+}
+
+async function signupsInLastDay(supabase: Awaited<ReturnType<typeof createClient>>): Promise<number> {
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { count, error } = await supabase
+        .from('waitlist')
+        .select('id', { count: 'exact', head: true })
+        .gte('created_at', since);
+    if (error || count === null) {
+        throw new Error(`waitlist count failed: ${error?.message}`);
+    }
+    return count;
+}
+
 export async function POST(request: Request) {
     try {
-        const { email, ref, utm_source, utm_medium, utm_campaign } = await request.json();
+        const body = await request.json();
+        const email = parseEmail(body.email);
+        const ref = parseReferralCode(body.ref);
 
-        if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+        if (!email) {
             return NextResponse.json(
                 { error: 'Invalid email address' },
                 { status: 400 }
@@ -21,6 +60,16 @@ export async function POST(request: Request) {
         }
 
         const supabase = await createClient();
+
+        // Site wide cap, checked before anything is written or sent. If the count
+        // cannot be read this throws and the request fails, so nothing goes out unchecked.
+        if ((await signupsInLastDay(supabase)) >= DAILY_SIGNUP_CAP) {
+            return NextResponse.json(
+                { error: 'The waitlist is full for today. Please try again tomorrow.' },
+                { status: 429 }
+            );
+        }
+
         const referralCode = generateReferralCode();
 
         // Insert new waitlist entry with referral code
@@ -30,9 +79,9 @@ export async function POST(request: Request) {
                 email,
                 referral_code: referralCode,
                 referred_by: ref || null,
-                utm_source: utm_source || null,
-                utm_medium: utm_medium || null,
-                utm_campaign: utm_campaign || null,
+                utm_source: parseTag(body.utm_source),
+                utm_medium: parseTag(body.utm_medium),
+                utm_campaign: parseTag(body.utm_campaign),
             })
             .select('id, referral_code, position, referral_count, tier')
             .single();
@@ -82,7 +131,10 @@ export async function POST(request: Request) {
         }
 
         // Send Welcome Email
-        if (process.env.RESEND_API_KEY) {
+        // Count again now that this row is in. Signups that arrive at the same moment
+        // all pass the check above, and together they must not send more than the cap.
+        const signups = await signupsInLastDay(supabase).catch(() => Infinity);
+        if (process.env.RESEND_API_KEY && signups <= DAILY_SIGNUP_CAP) {
             try {
                 const { error: emailError } = await resend.emails.send({
                     from: 'Flav <welcome@flav.app>',

@@ -26,10 +26,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Flav 2.0 (Gate 3, 2026-11-08): creator, Verified/Pro and advertising
-      // surfaces are off. Temporary redirects so this is reversible.
-      { source: '/creators', destination: '/', permanent: false },
-      { source: '/verified', destination: '/pricing', permanent: false },
-      { source: '/advertise', destination: '/', permanent: false },
+      // surfaces are off. The first three are permanent (308) as of 2026-11-28
+      // so search engines drop the old pages. Browsers remember a 308, so
+      // these are no longer easy to reverse. The rest stay temporary.
+      { source: '/creators', destination: '/', permanent: true },
+      { source: '/verified', destination: '/pricing', permanent: true },
+      { source: '/advertise', destination: '/', permanent: true },
       { source: '/ads/signup', destination: '/', permanent: false },
       { source: '/blog/how-to-monetize-recipes-food-creator', destination: '/blog', permanent: false },
       { source: '/blog/grow-as-food-creator-2026', destination: '/blog', permanent: false },
@@ -41,6 +43,22 @@ const nextConfig: NextConfig = {
         source: '/creators/:handle((?!dashboard$|earnings$|settings$)[^/]+)',
         destination: '/@:handle',
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        // Every response. The policy only stops other sites from framing
+        // flav.app. It has no script rules: those need nonces to work here.
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
       },
     ];
   },
