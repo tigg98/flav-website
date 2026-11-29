@@ -85,16 +85,18 @@ export default function PrivacyPage() {
                 </p>
 
                 <h3>AI Providers</h3>
-                {/* CONFIRM before publishing: exactly what is sent to Google for a video read: the video file, a link to it, or only the captions text? The public fact file says Flav does not watch the video itself. Say here what Google really receives. */}
+                {/* CONFIRM before publishing: the server function deployed on Nov 28, 2026 sends text only (the caption, the page text, or the captions track) to Anthropic first, and to Google's Gemini only when the Anthropic call fails. It sends no video file. Confirm the live function still works this way on the day this is published. */}
+                {/* CONFIRM before publishing: the same server function can also take a photo the person picks (sent to Anthropic, with Google as the backup) and can ask Google's image model for a picture of a dish. Confirm whether 2.0 uses either, and describe them here if it does. */}
                 {/* CONFIRM before publishing: what do Anthropic and Google keep, for how long, and may either use it to train models? Is anything that identifies the person (account ID, IP address) sent along with the text? This draft says nothing on these points. */}
                 {/* CONFIRM before publishing: AI meal planning, and any other AI feature in the app, presumably sends some of the person's own content to an AI provider. Which provider, and what is sent? Not covered below. */}
                 <p>
                     The text from the page is sent to Anthropic. Anthropic&apos;s Claude models write the recipe from it.
+                    If Anthropic&apos;s service is not available, the same text is sent to Google&apos;s Gemini models instead.
                 </p>
                 <p>
                     When a recipe is not written in the caption and the TikTok has captions, Flav can write the recipe from
-                    what is said in the video. We call this a video read. Video reads are processed with Google&apos;s
-                    Gemini models.
+                    what is said in the video. We call this a video read. A video read uses the text of the captions and
+                    goes to the same providers. Flav does not send the video file to them.
                 </p>
 
                 <h3>The Shared Recipe Store</h3>
@@ -153,7 +155,7 @@ export default function PrivacyPage() {
                     <li><strong>Vercel:</strong> Website hosting.</li>
                     <li><strong>Cloudflare:</strong> Network services.</li>
                     <li><strong>Anthropic:</strong> AI processing. Its Claude models write recipes from the text of the pages you import.</li>
-                    <li><strong>Google:</strong> AI processing for video reads with its Gemini models, and Sign in with Google.</li>
+                    <li><strong>Google:</strong> Backup AI processing with its Gemini models when Anthropic&apos;s service is not available, and Sign in with Google.</li>
                     <li><strong>Resend:</strong> Sending email.</li>
                     <li><strong>Apple:</strong> Sign in with Apple and In-App Purchase.</li>
                 </ul>
