@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { appStoreUrl } from "@/lib/flav-config";
 
 const footerLinks = {
     product: [
         {
-            href: "https://apps.apple.com/us/app/flav/id6759994122?utm_source=website&utm_medium=footer&utm_campaign=ios_download",
+            href: appStoreUrl("web-account-footer"),
             label: "Download for iOS",
         },
         { href: "/waitlist", label: "Android Waitlist" },
@@ -219,7 +220,7 @@ export function Footer() {
                     </div>
                     <div className="flex items-center gap-4">
                         <a
-                            href="https://apps.apple.com/us/app/flav/id6759994122?utm_source=website&utm_medium=footer&utm_campaign=ios_download"
+                            href={appStoreUrl("web-account-footer")}
                             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-primary-500)]/10 border border-[var(--color-primary-500)]/20 hover:bg-[var(--color-primary-500)]/20 transition-colors"
                         >
                             <span className="relative flex h-2 w-2">

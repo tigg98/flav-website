@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { appStoreUrl } from "@/lib/flav-config";
 
 interface AppStoreButtonsProps {
     className?: string;
@@ -14,16 +15,16 @@ interface AppStoreButtonsProps {
 
 export function AppStoreButtons({
     className,
-    iosUrl = "https://apps.apple.com/us/app/flav/id6759994122",
-    utmSource = "website",
+    iosUrl,
+    utmSource = "badge",
     size = "md",
     showAndroid = true,
 }: AppStoreButtonsProps) {
-    const buildUrl = (baseUrl: string, platform: string) => {
-        if (baseUrl === "#") return "#";
-        const separator = baseUrl.includes("?") ? "&" : "?";
-        return `${baseUrl}${separator}utm_source=${utmSource}&utm_medium=website&utm_campaign=${platform}_download`;
-    };
+    // App Store Connect reads Apple's campaign token, not utm tags, so the source
+    // name is sent as the campaign: "recipes_index" becomes "web-recipes-index".
+    // A caller that passes the plain Flav link gets the campaign link as well.
+    const campaignUrl = appStoreUrl(`web-${utmSource.replace(/_/g, "-")}`);
+    const iosHref = iosUrl && iosUrl !== appStoreUrl() ? iosUrl : campaignUrl;
 
     const sizeClasses = {
         sm: "h-10",
@@ -34,7 +35,7 @@ export function AppStoreButtons({
     return (
         <div className={cn("flex flex-wrap gap-3", className)}>
             <Link
-                href={buildUrl(iosUrl, "ios")}
+                href={iosHref}
                 className={cn(
                     "inline-flex items-center gap-2 bg-[var(--color-neutral-900)] hover:bg-[var(--color-neutral-800)] text-white transition-all duration-200 rounded-xl px-5 cursor-pointer hover:-translate-y-0.5 hover:shadow-lg",
                     sizeClasses[size]

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { appStoreUrl } from "@/lib/flav-config";
 
 const navLinks = [
     { href: "/recipes", label: "Recipes" },
@@ -78,7 +79,7 @@ export function Header() {
                     {/* Desktop CTA */}
                     <div className="hidden md:flex items-center gap-3">
                         <Button size="sm" asChild className="rounded-full">
-                            <Link href="https://apps.apple.com/us/app/flav/id6759994122?utm_source=website&utm_medium=header&utm_campaign=ios_download">
+                            <Link href={appStoreUrl("web-account-header")}>
                                 Download App
                             </Link>
                         </Button>
@@ -136,7 +137,7 @@ export function Header() {
                         <div className="flex flex-col gap-2 pt-2 mt-2 border-t border-neutral-200 dark:border-neutral-700">
                             <Button size="md" className="mx-4" asChild>
                                 <Link
-                                    href="https://apps.apple.com/us/app/flav/id6759994122?utm_source=website&utm_medium=header&utm_campaign=ios_download"
+                                    href={appStoreUrl("web-account-header")}
                                     onClick={() => setIsMenuOpen(false)}
                                 >
                                     Download App
