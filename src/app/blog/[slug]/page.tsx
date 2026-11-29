@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
                   return (
                     <ul key={i} className="my-4">
                       {block.split("\n").map((item, j) => (
-                        <li key={j}>{item.replace(/^- \*\*(.*?)\*\*/, "$1 —").replace(/^- /, "")}</li>
+                        <li key={j}>{item.replace(/^- \*\*(.*?)\*\*/, "$1").replace(/^- /, "")}</li>
                       ))}
                     </ul>
                   );
@@ -152,7 +152,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="mt-16 p-8 rounded-3xl bg-[var(--background-subtle)] border border-[var(--color-neutral-200)] dark:border-[var(--color-neutral-800)] text-center">
               <h3 className="text-2xl font-bold mb-3">Get Flav on the App Store</h3>
               <p className="text-[var(--color-neutral-600)] mb-6 max-w-md mx-auto">
-                The cooking app that turns viral recipes into tonight&apos;s dinner. Free on iOS — 10 AI recipe imports a month.
+                Flav saves the recipes you find on TikTok and recipe web pages. Free on iPhone with 10 AI imports a month.
               </p>
               <div className="flex justify-center">
                 <AppStoreButtons utmSource="blog" />
@@ -166,8 +166,8 @@ export default async function BlogPostPage({ params }: Props) {
                 <Link href="/recipes/meal-prep" className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-sm hover:border-[var(--color-primary-300)] transition-colors">Meal Prep Recipes</Link>
                 <Link href="/recipes/high-protein" className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-sm hover:border-[var(--color-primary-300)] transition-colors">High Protein Recipes</Link>
                 <Link href="/pricing" className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-sm hover:border-[var(--color-primary-300)] transition-colors">Pricing</Link>
-                <Link href="/compare/allrecipes" className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-sm hover:border-[var(--color-primary-300)] transition-colors">Flav vs AllRecipes</Link>
-                <Link href="/compare/yummly" className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-sm hover:border-[var(--color-primary-300)] transition-colors">Flav vs Yummly</Link>
+                <Link href="/compare/paprika" className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-sm hover:border-[var(--color-primary-300)] transition-colors">Flav vs Paprika</Link>
+                <Link href="/compare/tasty" className="px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-sm hover:border-[var(--color-primary-300)] transition-colors">Flav vs Tasty</Link>
               </div>
             </div>
 

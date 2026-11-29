@@ -60,13 +60,13 @@ Throw chicken breasts in a slow cooker with salsa verde, cumin, and garlic. Shre
 
 - **Invest in good containers.** Glass containers keep food fresher and reheat more evenly than plastic.
 - **Don't prep everything on one day.** Split between Sunday and Wednesday to keep things fresh.
-- **Use Flav's AI meal planner** to auto-generate your weekly high-protein plan and grocery list based on your calorie and macro targets.
+- **Plan the week in Flav.** Add the recipes you save to the meal plan and it builds the grocery list from their ingredients. AI meal planning comes with Flav+.
 
 ## The Bottom Line
 
 High-protein meal prep doesn't have to be boring or complicated. With the right recipes and a bit of Sunday planning, you can eat well all week without the stress of daily cooking decisions.
 
-*Looking for more meal prep inspiration? Download Flav and let AI build your perfect weekly meal plan.*`,
+*Want these in one place? Save the recipes you find on TikTok to Flav and add them to your meal plan.*`,
   },
   {
     slug: "how-to-monetize-recipes-food-creator",
