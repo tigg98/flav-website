@@ -44,6 +44,8 @@ const cols = [
 export function SiteFooter() {
     const pathname = usePathname() ?? "/";
     if (pathname.startsWith("/ads") || pathname.startsWith("/creators/")) return null;
+    // The ChatGPT connect page is a single task; it shows only the wordmark.
+    if (pathname === "/connect") return null;
 
     return (
         <footer className="fl-page" style={{ borderTop: "1px solid var(--fl-hairline)" }}>
