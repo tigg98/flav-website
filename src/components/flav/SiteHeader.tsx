@@ -16,6 +16,8 @@ export function SiteHeader() {
     const pathname = usePathname() ?? "/";
     // The old ads portal and creator portal keep their own chrome.
     if (pathname.startsWith("/ads") || pathname.startsWith("/creators/")) return null;
+    // The ChatGPT connect page is a single task; it shows only the wordmark.
+    if (pathname === "/connect") return null;
 
     return (
         <header className="fl-page">
