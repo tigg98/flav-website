@@ -1,4 +1,5 @@
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
+import { isIP } from "node:net";
 import type { TryStore } from "./store";
 import type { TryPlatform } from "./types";
 
@@ -24,10 +25,51 @@ export function hashIp(ip: string, salt = process.env.TRY_IP_SALT ?? ""): string
     return createHash("sha256").update(`${ip}${salt}`).digest("hex");
 }
 
-/** First entry of x-forwarded-for, else x-real-ip, else "unknown". */
-export function clientIp(headers: Headers): string {
+/** True when x-flav-edge carries the secret, which only the Cloudflare rule on flav.app sets. Constant time. */
+function fromEdge(headers: Headers, secret: string): boolean {
+    const sent = headers.get("x-flav-edge");
+    if (!secret || !sent) return false;
+    const digest = (s: string) => createHash("sha256").update(s).digest();
+    return timingSafeEqual(digest(sent), digest(secret));
+}
+
+/**
+ * Trimmed and lowercased. An IPv6 address is cut to its /64, because one device rotates
+ * through many addresses inside the /64 its network hands it. IPv4 is left as is, and
+ * IPv4 written as ::ffff:a.b.c.d comes back as that IPv4 address.
+ */
+export function normalizeIp(raw: string): string {
+    const ip = raw.trim().toLowerCase();
+    let v6 = ip.split("%")[0];
+    if (isIP(v6) !== 6) return ip;
+    // A dotted IPv4 tail counts as the last two groups.
+    const last = v6.slice(v6.lastIndexOf(":") + 1);
+    if (last.includes(".")) {
+        const [a, b, c, d] = last.split(".").map(Number);
+        v6 = `${v6.slice(0, -last.length)}${((a << 8) | b).toString(16)}:${((c << 8) | d).toString(16)}`;
+    }
+    const [head, tail] = v6.split("::");
+    const h = head ? head.split(":") : [];
+    const t = tail ? tail.split(":") : [];
+    const all = tail === undefined ? h : [...h, ...Array<string>(8 - h.length - t.length).fill("0"), ...t];
+    const groups = all.map((g) => parseInt(g, 16));
+    if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
+        return `${groups[6] >> 8}.${groups[6] & 255}.${groups[7] >> 8}.${groups[7] & 255}`;
+    }
+    return `${groups.slice(0, 4).map((g) => g.toString(16)).join(":")}::/64`;
+}
+
+/**
+ * The visitor's address, normalized. cf-connecting-ip is trusted only when TRY_EDGE_SECRET
+ * is set and the request carries the same value in x-flav-edge, so someone calling the
+ * vercel.app address directly cannot pick an identity by sending that header.
+ * In every other case: first entry of x-forwarded-for, else x-real-ip, else "unknown".
+ * See docs/TRY.md.
+ */
+export function clientIp(headers: Headers, edgeSecret = process.env.TRY_EDGE_SECRET ?? ""): string {
+    const cf = fromEdge(headers, edgeSecret.trim()) ? headers.get("cf-connecting-ip")?.trim() : undefined;
     const fwd = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    return fwd || headers.get("x-real-ip")?.trim() || "unknown";
+    return normalizeIp(cf || fwd || headers.get("x-real-ip")?.trim() || "unknown");
 }
 
 export function startOfUtcDay(now = new Date()): Date {

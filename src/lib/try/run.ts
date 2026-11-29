@@ -33,7 +33,7 @@ export async function runTry(body: unknown, headers: Headers, deps: RunDeps = {}
     }
 
     const store = deps.store ?? getTryStore();
-    const ipHash = hashIp(clientIp(headers), env.TRY_IP_SALT ?? "");
+    const ipHash = hashIp(clientIp(headers, env.TRY_EDGE_SECRET ?? ""), env.TRY_IP_SALT ?? "");
 
     const rawUrl = body && typeof body === "object" ? (body as { url?: unknown }).url : undefined;
     const valid = validateTryUrl(rawUrl);
