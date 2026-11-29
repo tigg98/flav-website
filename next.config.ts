@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
       { source: '/creators', destination: '/', permanent: true },
       { source: '/verified', destination: '/pricing', permanent: true },
       { source: '/advertise', destination: '/', permanent: true },
+      // Compare pages taken down on 2026-11-29. Yummly's site now redirects to
+      // KitchenAid and Mealime announced it was shutting down, so those two are
+      // permanent. AllRecipes could come back once its facts can be checked.
+      { source: '/compare/yummly', destination: '/', permanent: true },
+      { source: '/compare/mealime', destination: '/', permanent: true },
+      { source: '/compare/allrecipes', destination: '/', permanent: false },
       { source: '/ads/signup', destination: '/', permanent: false },
       { source: '/blog/how-to-monetize-recipes-food-creator', destination: '/blog', permanent: false },
       { source: '/blog/grow-as-food-creator-2026', destination: '/blog', permanent: false },
