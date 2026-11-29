@@ -1,20 +1,18 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { competitors, flavFeatures, type FeatureGrid } from "../competitor-data";
+import { competitors, flavFeatures, CHECKED_ON, type FeatureGrid } from "../competitor-data";
 import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Check, X, ArrowRight } from "lucide-react";
-import { IPhoneMockup } from "@/components/ui/IPhoneMockup";
 
 interface Props {
     params: Promise<{ competitor: string }>;
 }
 
 const FEATURE_ROWS: { key: keyof FeatureGrid; label: string }[] = [
-    { key: "videoImport", label: "Video recipe import" },
-    { key: "cookMode", label: "Hands-free Cook Mode" },
-    { key: "aiAssistant", label: "AI cooking assistant" },
+    { key: "videoImport", label: "Where recipes come from" },
+    { key: "cookMode", label: "Step by step cooking" },
     { key: "mealPlanning", label: "Meal planning & grocery lists" },
     { key: "price", label: "Price" },
 ];
@@ -69,6 +67,13 @@ export default async function ComparePage({ params }: Props) {
         notFound();
     }
 
+    // A row shows only when the competitor's side was confirmed. See competitor-data.ts.
+    const rows = FEATURE_ROWS.flatMap((row) => {
+        const theirs = data.features[row.key];
+        return theirs === undefined ? [] : [{ ...row, theirs }];
+    });
+    const hasCompetitorCard = data.pros.length > 0 || data.cons.length > 0;
+
     return (
         <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 pb-20">
             {/* Hero Section */}
@@ -88,14 +93,15 @@ export default async function ComparePage({ params }: Props) {
                     <div className="flex flex-col items-center justify-center gap-4 bg-white dark:bg-neutral-900 p-8 rounded-3xl shadow-xl border border-neutral-200 dark:border-neutral-800 max-w-xl mx-auto">
                         <h3 className="font-bold text-lg mb-2">Ready to make the switch?</h3>
                         <div className="flex justify-center">
-                            <AppStoreButtons utmSource="compare" />
+                            <AppStoreButtons utmSource="compare" showAndroid={false} />
                         </div>
-                        <p className="text-sm text-neutral-500 mt-2">Free on iOS. Android coming soon.</p>
+                        <p className="text-sm text-neutral-500 mt-2">Free on iPhone with 10 AI imports a month. Not available on Android.</p>
                     </div>
                 </div>
             </section>
 
             {/* Feature-by-feature table */}
+            {rows.length > 0 && (
             <section className="py-8 px-6">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">
@@ -120,11 +126,11 @@ export default async function ComparePage({ params }: Props) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {FEATURE_ROWS.map((row, i) => (
+                                {rows.map((row, i) => (
                                     <tr
                                         key={row.key}
                                         className={
-                                            i < FEATURE_ROWS.length - 1
+                                            i < rows.length - 1
                                                 ? "border-b border-neutral-100 dark:border-neutral-800/60"
                                                 : ""
                                         }
@@ -136,23 +142,29 @@ export default async function ComparePage({ params }: Props) {
                                             <FeatureCell value={flavFeatures[row.key]} />
                                         </td>
                                         <td className="px-4 py-3.5 align-top text-neutral-600 dark:text-neutral-400">
-                                            <FeatureCell value={data.features[row.key]} />
+                                            <FeatureCell value={row.theirs} />
                                         </td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
+                    <p className="text-sm text-neutral-500 mt-4 text-center">
+                        {data.name} details are from its own website or US App Store page, checked on {CHECKED_ON}. Apps and prices change, so check before you buy.
+                    </p>
                 </div>
             </section>
+            )}
 
             {/* Comparison Grid */}
             <section className="py-16 px-6">
                 <div className="max-w-5xl mx-auto">
-                    <div className="grid md:grid-cols-2 gap-8">
+                    <div className={hasCompetitorCard ? "grid md:grid-cols-2 gap-8" : "grid gap-8 max-w-2xl mx-auto"}>
                         {/* Competitor Card */}
+                        {hasCompetitorCard && (
                         <div className="bg-white dark:bg-neutral-900 rounded-[2.5rem] p-8 border border-neutral-200 dark:border-neutral-800 opacity-80">
                             <h2 className="text-2xl font-bold mb-6 text-neutral-500">{data.name}</h2>
+                            {data.pros.length > 0 && (
                             <div className="mb-6">
                                 <h4 className="font-semibold text-sm uppercase tracking-wider text-green-600 mb-3">Pros</h4>
                                 <ul className="space-y-3">
@@ -164,6 +176,8 @@ export default async function ComparePage({ params }: Props) {
                                     ))}
                                 </ul>
                             </div>
+                            )}
+                            {data.cons.length > 0 && (
                             <div>
                                 <h4 className="font-semibold text-sm uppercase tracking-wider text-red-500 mb-3">Cons</h4>
                                 <ul className="space-y-3">
@@ -175,7 +189,9 @@ export default async function ComparePage({ params }: Props) {
                                     ))}
                                 </ul>
                             </div>
+                            )}
                         </div>
+                        )}
 
                         {/* Flav Card */}
                         <div className="bg-gradient-to-br from-[#E07A5F] to-[#e8967d] rounded-[2.5rem] p-8 text-white shadow-2xl relative overflow-hidden transform md:-translate-y-4">
@@ -183,7 +199,7 @@ export default async function ComparePage({ params }: Props) {
                             <div className="absolute top-[-20%] right-[-10%] w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
                             <h2 className="text-3xl font-bold mb-2">Flav</h2>
-                            <p className="text-[var(--color-primary-50)] mb-6 font-medium">The modern alternative</p>
+                            <p className="text-[var(--color-primary-50)] mb-6 font-medium">What Flav does</p>
 
                             <ul className="space-y-5">
                                 {data.flavAdvantages.map((adv, i) => (
@@ -195,10 +211,6 @@ export default async function ComparePage({ params }: Props) {
                                     </li>
                                 ))}
                             </ul>
-
-                            <div className="mt-10">
-                                <IPhoneMockup src={data.heroImage} alt="Flav app screenshot" size="sm" className="mx-auto shadow-2xl" />
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -274,9 +286,8 @@ export default async function ComparePage({ params }: Props) {
                                         "@type": "ListItem",
                                         "position": 2,
                                         "item": {
-                                            "@type": "SoftwareApplication",
-                                            "name": data.name,
-                                            "applicationCategory": "LifestyleApplication"
+                                            "@type": "Thing",
+                                            "name": data.name
                                         }
                                     }
                                 ]
