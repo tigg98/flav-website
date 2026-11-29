@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next';
 
+// The retired 1.1 pages (/ads, /account, the creator portal, /login, /signup)
+// are left out on purpose. They answer 404 now (RETIRED_PATHS in
+// src/middleware.ts), and a crawler has to be allowed to fetch them to see
+// that and drop them.
 const DISALLOWED_PATHS = [
-    '/ads/',
     '/api/',
-    '/account/',
-    '/creators/dashboard',
-    '/creators/earnings',
-    '/creators/settings',
 ];
 
 export default function robots(): MetadataRoute.Robots {
