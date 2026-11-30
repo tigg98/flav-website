@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             : []),
         { route: '/try', changeFrequency: 'monthly', priority: 0.8 },
         { route: '/guides', changeFrequency: 'weekly', priority: 0.8 },
-        { route: '/waitlist', changeFrequency: 'monthly', priority: 0.6 },
         { route: '/features/meal-plan', changeFrequency: 'monthly', priority: 0.7 },
         { route: '/blog', changeFrequency: 'weekly', priority: 0.8 },
         { route: '/recipes', changeFrequency: 'weekly', priority: 0.8 },

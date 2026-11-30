@@ -20,6 +20,7 @@ const RETIRED_PATHS = [
     '/api/billing',
     '/api/me/entitlements',
     '/api/profile',
+    '/api/waitlist',
     // Pages: answer 404 with the site's own not-found page
     '/signup',
     '/login',
@@ -28,6 +29,10 @@ const RETIRED_PATHS = [
     '/creators/dashboard',
     '/creators/earnings',
     '/creators/settings',
+    // The Android waitlist and its referral pages. Flav is iPhone only, and the
+    // rewards these pages promised (creator badge, Verified plan) are 1.1.
+    '/waitlist',
+    '/join',
 ]
 
 // No route can live here (folders that start with "_" are never routed), so

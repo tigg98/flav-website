@@ -9,7 +9,7 @@ interface AppStoreButtonsProps {
     iosUrl?: string;
     utmSource?: string;
     size?: "sm" | "md" | "lg";
-    /** Set false to render only the iOS badge (e.g. on the Android waitlist page). */
+    /** Set true to also render the Google Play badge. Off by default: Flav is iPhone only. */
     showAndroid?: boolean;
 }
 
@@ -18,7 +18,7 @@ export function AppStoreButtons({
     iosUrl,
     utmSource = "badge",
     size = "md",
-    showAndroid = true,
+    showAndroid = false,
 }: AppStoreButtonsProps) {
     // App Store Connect reads Apple's campaign token, not utm tags, so the source
     // name is sent as the campaign: "recipes_index" becomes "web-recipes-index".
