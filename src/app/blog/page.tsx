@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
 import { blogPosts, formatPostDate } from "./blog-data";
 
 export const metadata: Metadata = {
     title: "Blog",
-    description: "Tips, recipes, and insights for food creators. Learn how to grow your audience and monetize your cooking content.",
+    description: "Cooking tips and meal prep ideas from Flav, the iPhone app that saves recipes from TikTok.",
     openGraph: {
-        title: "The Flav Blog | Tips & Insights for Food Creators",
-        description: "Tips, recipes, and insights for food creators. Learn how to grow your audience and monetize your cooking content.",
+        title: "The Flav Blog | Cooking Tips and Meal Prep Ideas",
+        description: "Cooking tips and meal prep ideas from Flav, the iPhone app that saves recipes from TikTok.",
     },
     alternates: {
         canonical: "https://flav.app/blog",
@@ -27,7 +26,7 @@ export default function BlogPage() {
                             "@context": "https://schema.org",
                             "@type": "Blog",
                             "name": "The Flav Blog",
-                            "description": "Tips, recipes, and insights for food creators building their audience and monetizing cooking content on Flav.",
+                            "description": "Cooking tips and meal prep ideas from Flav.",
                             "url": "https://flav.app/blog",
                             "publisher": {
                                 "@type": "Organization",
@@ -68,7 +67,7 @@ export default function BlogPage() {
                             The Flav Blog
                         </h1>
                         <p className="text-lg text-[var(--color-neutral-600)]">
-                            Tips, recipes, and insights for food creators building their audience.
+                            Cooking tips and meal prep ideas for the recipes you save.
                         </p>
                     </div>
                 </div>
@@ -119,32 +118,10 @@ export default function BlogPage() {
                             <Link href="/recipes/meal-prep" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">Meal Prep Recipes</Link>
                             <Link href="/recipes/keto" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">Keto Recipes</Link>
                             <Link href="/pricing" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">Pricing</Link>
-                            <Link href="/compare/allrecipes" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">Flav vs AllRecipes</Link>
-                            <Link href="/compare/yummly" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">Flav vs Yummly</Link>
+                            <Link href="/compare/paprika" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">Flav vs Paprika</Link>
+                            <Link href="/compare/tasty" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">Flav vs Tasty</Link>
                             <Link href="/recipes" className="px-4 py-2 rounded-full bg-[var(--background-elevated)] border border-[var(--color-neutral-200)] text-sm font-medium hover:border-[var(--color-primary-300)] transition-colors">All Recipe Collections &rarr;</Link>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Newsletter CTA */}
-            <section className="section bg-[var(--background-subtle)]">
-                <div className="container-main">
-                    <div className="max-w-xl mx-auto text-center">
-                        <h2 className="text-2xl md:text-3xl font-bold mb-4">
-                            Get creator tips in your inbox
-                        </h2>
-                        <p className="text-[var(--color-neutral-600)] mb-6">
-                            Weekly insights on growing as a food creator. No spam, unsubscribe anytime.
-                        </p>
-                        <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                            <input
-                                type="email"
-                                placeholder="your@email.com"
-                                className="flex-1 px-4 py-3 rounded-xl border border-[var(--color-neutral-300)] focus:border-[var(--color-primary-500)] focus:ring-2 focus:ring-[var(--color-primary-500)]/20 outline-none transition-colors"
-                            />
-                            <Button type="submit">Subscribe</Button>
-                        </form>
                     </div>
                 </div>
             </section>

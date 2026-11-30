@@ -6,13 +6,13 @@ import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
 import { Badge } from "@/components/ui/Badge";
 
 export const metadata: Metadata = {
-    title: "AI Meal Planning",
+    title: "Meal Planning",
     description:
-        "Let Flav AI generate the perfect meal plan based on your dietary needs, macros, and preferences.",
+        "Add the recipes you save to a meal plan and Flav builds the grocery list from their ingredients. AI meal planning comes with Flav+.",
     openGraph: {
-        title: "AI Meal Planning | Flav",
+        title: "Meal Planning | Flav",
         description:
-            "Let Flav AI generate the perfect meal plan based on your dietary needs, macros, and preferences.",
+            "Add the recipes you save to a meal plan and Flav builds the grocery list from their ingredients. AI meal planning comes with Flav+.",
     },
     alternates: {
         canonical: "https://flav.app/features/meal-plan",
@@ -29,14 +29,14 @@ export default function MealPlanPage() {
                 <div className="container-main relative z-10">
                     <div className="text-center mb-16 lg:mb-24">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--color-primary-50)] dark:bg-[#E07A5F]/15 text-[var(--color-primary-600)] dark:text-[var(--color-primary-400)] text-sm font-semibold mb-6">
-                            ✨ AI Meal Planning
+                            Meal planning
                         </div>
                         <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 tracking-tight">
-                            Plan your week in <br className="hidden md:block" />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E07A5F] to-[#e8967d]">seconds.</span>
+                            Plan your week from <br className="hidden md:block" />
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E07A5F] to-[#e8967d]">what you save.</span>
                         </h1>
                         <p className="text-xl text-[var(--color-neutral-600)] max-w-2xl mx-auto leading-relaxed mb-8">
-                            Let Flav AI generate the perfect meal plan based on your dietary needs, macros, and preferences. Or simply drag-and-drop your favorite saved recipes.
+                            Add the recipes you save to a meal plan and Flav builds the grocery list from their ingredients. AI meal planning comes with Flav+.
                         </p>
                         
                         <div className="flex justify-center mb-4">
@@ -51,7 +51,7 @@ export default function MealPlanPage() {
                             <div className="relative z-10 transform group-hover:scale-[1.02] group-hover:-rotate-2 transition-all duration-500">
                                 <IPhoneMockup
                                     src="/screenshots/meal-plan-generation.webp"
-                                    alt="Flav AI generating a personalized weekly meal plan based on dietary preferences"
+                                    alt="Flav meal plan screen"
                                     size="lg"
                                     priority
                                 />
@@ -64,7 +64,7 @@ export default function MealPlanPage() {
                             <div className="relative z-10 transform group-hover:scale-[1.02] group-hover:rotate-2 transition-all duration-500 md:-mt-20">
                                 <IPhoneMockup
                                     src="/screenshots/meal-plan-calendar.webp"
-                                    alt="Flav weekly meal plan calendar view with scheduled breakfast, lunch, and dinner recipes"
+                                    alt="Flav weekly meal plan"
                                     size="lg"
                                     priority
                                     showBackdrop
