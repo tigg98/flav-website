@@ -21,6 +21,8 @@ const RETIRED_PATHS = [
     '/api/me/entitlements',
     '/api/profile',
     '/api/waitlist',
+    // Web creator billing. 2.0 sells through Apple, and Stripe has never taken a payment here.
+    '/api/webhooks/stripe',
     // Pages: answer 404 with the site's own not-found page
     '/signup',
     '/login',
