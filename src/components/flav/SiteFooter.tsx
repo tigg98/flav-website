@@ -28,7 +28,7 @@ const cols = [
         links: [
             { href: "/compare/paprika", label: "Flav vs Paprika" },
             { href: "/compare/samsung-food", label: "Flav vs Samsung Food" },
-            { href: "/compare/mealime", label: "Flav vs Mealime" },
+            { href: "/compare/tasty", label: "Flav vs Tasty" },
         ],
     },
     {

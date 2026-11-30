@@ -164,43 +164,6 @@ export const competitors: Record<string, CompetitorData> = {
             FAQ_VIDEO,
         ],
     },
-    "allrecipes": {
-        // Nothing here about AllRecipes: allrecipes.com could not be opened to check on 2026-11-28.
-        id: "allrecipes",
-        name: "AllRecipes",
-        website: "allrecipes.com",
-        title: "Flav vs AllRecipes: What Flav Does (2026)",
-        description:
-            "Flav saves recipes from TikTok and recipe web pages to a private cookbook on iPhone. See what it does if you are comparing it with AllRecipes.",
-        vsText: `${FLAV_IN_ONE_LINE} Here is what Flav does, so you can set it beside AllRecipes.`,
-        features: {},
-        pros: [],
-        cons: [],
-        flavAdvantages: [FLAV_IMPORT, FLAV_RECIPE, FLAV_COOK, FLAV_PLAN],
-        faq: [FAQ_WHAT_FLAV_SAVES, FAQ_IS_FLAV_FREE],
-    },
-    "yummly": {
-        id: "yummly",
-        name: "Yummly",
-        website: "yummly.com",
-        title: "Flav vs Yummly: What Flav Does (2026)",
-        description:
-            "yummly.com now redirects to KitchenAid's recipes page. See what Flav does: it saves recipes from TikTok and recipe web pages to a private cookbook on iPhone.",
-        // Source: https://www.yummly.com/ (answers with a 301 redirect to https://www.kitchenaid.com/recipes)
-        vsText: `yummly.com now redirects to KitchenAid's recipes page, so we have nothing current from Yummly to compare. ${FLAV_IN_ONE_LINE}`,
-        features: {},
-        pros: [],
-        cons: [],
-        flavAdvantages: [FLAV_IMPORT, FLAV_COOK, FLAV_PLAN, FLAV_FREE],
-        faq: [
-            {
-                question: "Is Yummly still available?",
-                // Source: https://www.yummly.com/ (answers with a 301 redirect to https://www.kitchenaid.com/recipes)
-                answer: `When we checked on ${CHECKED_ON}, yummly.com redirected to KitchenAid's recipes page. We could not find a current Yummly page to compare against.`,
-            },
-            FAQ_WHAT_FLAV_SAVES,
-        ],
-    },
     "paprika": {
         id: "paprika",
         name: "Paprika",
@@ -246,31 +209,6 @@ export const competitors: Record<string, CompetitorData> = {
                 question: "Can Flav import from Instagram like Paprika?",
                 // Source for the Paprika half: https://apps.apple.com/us/app/paprika-recipe-manager-4/id1303222868
                 answer: "Not yet. Paprika's App Store page lists saving from the TikTok, Instagram, Facebook and YouTube apps on Premium. Flav saves recipes from TikTok links and recipe web pages. Instagram links are not supported yet.",
-            },
-        ],
-    },
-    "mealime": {
-        id: "mealime",
-        name: "Mealime",
-        website: "mealime.com",
-        title: "Flav vs Mealime: Meal Planning in 2026",
-        description:
-            "Mealime's website says Mealime will shut down on October 21, 2026. Flav has a meal plan and a grocery list built from a recipe's ingredients.",
-        // Source: https://www.mealime.com/
-        vsText: "Mealime's website says Mealime will shut down on October 21, 2026. Flav is an iPhone app that saves recipes from TikTok and recipe web pages, with a meal plan and a grocery list built from a recipe's ingredients.",
-        features: {},
-        pros: [],
-        cons: [],
-        flavAdvantages: [FLAV_PLAN, FLAV_IMPORT, FLAV_COOK, FLAV_FREE],
-        faq: [
-            {
-                question: "Is Mealime shutting down?",
-                // Source: https://www.mealime.com/
-                answer: `Mealime's website says Mealime will shut down on October 21, 2026. We read that notice on mealime.com on ${CHECKED_ON}.`,
-            },
-            {
-                question: "Does Flav have a meal plan and grocery list?",
-                answer: "Yes. Flav has a meal plan, a grocery list built from a recipe's ingredients, and household sharing. AI meal planning is part of Flav+.",
             },
         ],
     },
