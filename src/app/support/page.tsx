@@ -66,6 +66,16 @@ const faqItems = [
             "Tap the three dots on any video or profile and select 'Report'. Choose the reason and submit. Our team reviews all reports within 24 hours.",
     },
     {
+        question: "How do I connect Flav to ChatGPT?",
+        answer:
+            "Add Flav in ChatGPT. ChatGPT opens flav.app/connect, where you sign in the same way you do in the Flav app and press Allow. After that you can ask ChatGPT to save a recipe to Flav, search your cookbook, or show a saved recipe. Recipes saved from ChatGPT are private and count toward the free plan's monthly limit, the same as imports in the app.",
+    },
+    {
+        question: "How do I disconnect Flav from ChatGPT?",
+        answer:
+            "Open ChatGPT's settings and disconnect Flav. ChatGPT then can't use your cookbook. Recipes you already saved stay in Flav until you delete them in the app. If something looks wrong, email support@flav.app.",
+    },
+    {
         question: "How do I cancel Flav+?",
         answer:
             "Flav+ is billed by Apple. On your iPhone open Settings, tap your name, then Subscriptions, then Flav, and cancel. You keep Flav+ until the end of the period you paid for.",

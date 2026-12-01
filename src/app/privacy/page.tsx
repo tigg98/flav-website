@@ -22,7 +22,7 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                     Flav is an iPhone app that saves recipes from TikTok and recipe web pages. This policy covers the app,
-                    the website at flav.app, and the web tool at flav.app/try.
+                    the website at flav.app, the web tool at flav.app/try, and Flav in ChatGPT.
                 </p>
 
                 <div className="bg-[var(--color-neutral-100)] dark:bg-[var(--color-neutral-800)] p-4 rounded-lg mb-6">
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
                 </ul>
 
                 <h3>Information Collected Automatically</h3>
-                {/* CONFIRM before publishing: does the app run any analytics or crash reporting SDK, and which one? If yes, name it in section 5. Usage Data and Diagnostics below are worded from the App Store privacy label only. */}
+                {/* CONFIRM before publishing: does the app run any analytics or crash reporting SDK, and which one? If yes, name it in section 6. Usage Data and Diagnostics below are worded from the App Store privacy label only. */}
                 {/* CONFIRM before publishing: are push notification tokens collected in 2.0? If yes, add them under Identifiers. Also confirm which identifiers the app really holds (account ID only, or a device ID too). */}
                 {/* CONFIRM before publishing: the January 8 policy also listed unique device identifiers, mobile network information, and general location based on IP address. This draft drops them because the App Store privacy label has no Location category and the fact list does not mention them. Add back anything the app really collects. "Device type and operating system version" under Diagnostics is carried over from that policy and is not on the fact list either. */}
                 <ul>
@@ -119,14 +119,57 @@ export default function PrivacyPage() {
                     <li>The result for a link is kept for 7 days, keyed by the link, so the same link does not have to be read again.</li>
                 </ul>
 
-                <h2>4. How We Use Your Information</h2>
+                <h2>4. Flav in ChatGPT</h2>
+                <p>
+                    You can connect your Flav cookbook to ChatGPT. You connect at flav.app/connect, signing in the same
+                    way you do in the app, and you press Allow. Flav never sees your ChatGPT password, and ChatGPT never
+                    sees your Flav password.
+                </p>
+                <h3>What the Connection Can Do</h3>
+                <p>The connection lets ChatGPT do three things with your own cookbook, and nothing else:</p>
+                <ul>
+                    <li><strong>Save a recipe:</strong> when you ask it to, ChatGPT saves a recipe from the conversation to your cookbook.</li>
+                    <li><strong>Search your cookbook:</strong> by dish name, ingredient or tag.</li>
+                    <li><strong>Show a recipe:</strong> one saved recipe, with its ingredients and steps.</li>
+                </ul>
+                <p>It cannot delete or change recipes you already have, and it cannot read anyone else&apos;s cookbook.</p>
+                <h3>What ChatGPT Sends Us</h3>
+                <ul>
+                    <li>When you save: the recipe&apos;s title, description, ingredients, steps, timers, servings, prep and cooking times, difficulty, tags, and the source link if you gave one.</li>
+                    <li>When you search or open a recipe: the search words, or the id of the recipe to open.</li>
+                </ul>
+                <p>
+                    Flav does not receive your ChatGPT conversation, only what is listed above. ChatGPT may add general
+                    details to a request, such as your language. Flav does not keep them.
+                </p>
+                <h3>What We Send ChatGPT</h3>
+                <p>
+                    Summaries of recipes in your cookbook that match a search, and the full recipe you ask to see. What
+                    OpenAI does with that inside ChatGPT is covered by OpenAI&apos;s own privacy policy.
+                </p>
+                <h3>What We Keep</h3>
+                <ul>
+                    <li>A recipe saved from ChatGPT is stored in your cookbook like any other recipe. It is private and marked as saved from ChatGPT.</li>
+                    <li>Each save counts once toward the free plan&apos;s monthly limit, the same count the app uses for imports.</li>
+                    <li>A record that you connected ChatGPT and approved it, kept by our sign-in provider, Supabase.</li>
+                </ul>
+                <h3>Disconnecting</h3>
+                {/* CONFIRM before publishing: Supabase tokens stay valid until they expire after a disconnect (known gap in the connect page proposal). How long is that, and can a person ask us to end every connection at once? If yes, say how here. */}
+                <p>
+                    You can disconnect Flav at any time in ChatGPT&apos;s settings. After that, ChatGPT can no longer use
+                    your cookbook. Recipes you already saved stay in your cookbook until you delete them in the app, and
+                    deleting your account removes them as described in section 7.
+                </p>
+
+                <h2>5. How We Use Your Information</h2>
                 <p>We use the information we collect to:</p>
                 {/* CONFIRM before publishing: what email does Flav actually send (sign-in, account notices, marketing)? The "promotional communications (with your consent)" line is carried over from the January 8 policy. */}
                 <ul>
                     <li>Provide, maintain, and improve the Service</li>
                     <li>Sign you in and keep your recipes, grocery lists, and meal plans available to you</li>
                     <li>Import the links you give us and write recipes from them</li>
-                    <li>Count imports against the free plan&apos;s monthly limit, and turn Flav+ on when Apple tells us you bought it</li>
+                    <li>Count imports, and recipes saved from ChatGPT, against the free plan&apos;s monthly limit, and turn Flav+ on when Apple tells us you bought it</li>
+                    <li>Let ChatGPT save to, search and show your cookbook when you have connected it</li>
                     <li>Enforce limits, such as the daily limit on flav.app/try</li>
                     <li>Send promotional communications (with your consent)</li>
                     <li>Respond to your comments, questions, and support requests</li>
@@ -136,7 +179,7 @@ export default function PrivacyPage() {
                 </ul>
                 <p>Flav has no advertising.</p>
 
-                <h2>5. Sharing of Information</h2>
+                <h2>6. Sharing of Information</h2>
                 <p>We may share your information in the following circumstances:</p>
                 {/* CONFIRM before publishing: what do the people in a household see about each other (name, photo, which recipes and lists)? The first line below says only what the public fact file says. */}
                 <ul>
@@ -145,6 +188,7 @@ export default function PrivacyPage() {
                     <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets.</li>
                     <li><strong>Legal Requirements:</strong> When required by law or to protect our rights and safety.</li>
                     <li><strong>With Your Consent:</strong> When you give us permission to share your information.</li>
+                    <li><strong>ChatGPT, When You Connect It:</strong> The recipes ChatGPT asks for on your behalf are sent to OpenAI, as described in section 4.</li>
                 </ul>
 
                 <p>We do not sell personal information.</p>
@@ -160,7 +204,7 @@ export default function PrivacyPage() {
                     <li><strong>Apple:</strong> Sign in with Apple and In-App Purchase.</li>
                 </ul>
 
-                <h2>6. Data Retention and Deletion</h2>
+                <h2>7. Data Retention and Deletion</h2>
                 <p>
                     We retain your personal information for as long as your account is active or as needed to provide you
                     the Service. If you delete your account, we will delete your personal information within 30 days, except
@@ -169,10 +213,10 @@ export default function PrivacyPage() {
                 {/* CONFIRM before publishing: what else does deleting an account remove, and when: saved recipes, grocery lists, meal plans, thumbnail copies in file storage, support requests, purchase records from Apple? The verified facts are only that deletion is in the app and removes the account record and the sign-in identity. The 30 day promise above is carried over from the January 8 policy. */}
                 <p>
                     You can delete your account in the app. Deleting it removes your account record and your sign-in
-                    identity. Section 3 says what flav.app/try keeps.
+                    identity. Section 3 says what flav.app/try keeps. Section 4 says how to disconnect ChatGPT.
                 </p>
 
-                <h2>7. Your Rights and Choices</h2>
+                <h2>8. Your Rights and Choices</h2>
                 <p>Depending on your location, you may have certain rights regarding your personal information:</p>
                 <ul>
                     <li><strong>Access:</strong> Request a copy of your personal data</li>
@@ -183,14 +227,14 @@ export default function PrivacyPage() {
                 </ul>
                 <p>To exercise these rights, contact us at privacy@flav.app. You can also delete your account in the app.</p>
 
-                <h2>8. Children&apos;s Privacy</h2>
+                <h2>9. Children&apos;s Privacy</h2>
                 <p>
                     The Service is not intended for children under 13 years of age. We do not knowingly collect personal
                     information from children under 13. If you are a parent or guardian and believe your child has provided
                     us with personal information, please contact us.
                 </p>
 
-                <h2>9. California Privacy Rights (CCPA)</h2>
+                <h2>10. California Privacy Rights (CCPA)</h2>
                 {/* CONFIRM before publishing: lawyer to review this section. Does the CCPA apply to Tig Tech LLC at its size? Does it need the right to correct, a statement on sharing for cross-context advertising, non-discrimination, and how an authorized agent makes a request? The first paragraph is the January 8 wording. The second is new and only restates sections 1, 4 and 5. */}
                 <p>
                     California residents have additional rights under the California Consumer Privacy Act. You have the right
@@ -200,12 +244,12 @@ export default function PrivacyPage() {
                 <p>
                     The personal information we collect is listed in section 1: account and contact information, your
                     content, purchase records from Apple, identifiers, usage data, and diagnostics. We collect it from you,
-                    from your device, and from Apple and Google. We use it for the purposes in section 4. We disclose it to the
-                    service providers in section 5 and in the other cases listed there. To make a request, contact us at
+                    from your device, and from Apple and Google. We use it for the purposes in section 5. We disclose it to the
+                    service providers in section 6 and in the other cases listed there. To make a request, contact us at
                     privacy@flav.app.
                 </p>
 
-                <h2>10. International Data Transfers</h2>
+                <h2>11. International Data Transfers</h2>
                 {/* CONFIRM before publishing: Flav is sold in 175 App Store regions. Does this policy need an EU and UK section (legal bases, rights, transfers, a representative)? Lawyer to decide. Nothing for the EU or UK is written here yet. */}
                 {/* CONFIRM before publishing: the "appropriate safeguards" sentence is carried over from the January 8 policy. Confirm what the safeguards are, or have the lawyer reword it. */}
                 <p>
@@ -218,19 +262,19 @@ export default function PrivacyPage() {
                     We take appropriate safeguards to ensure your information remains protected.
                 </p>
 
-                <h2>11. Security</h2>
+                <h2>12. Security</h2>
                 <p>
                     We implement appropriate technical and organizational measures to protect your personal information.
                     However, no method of transmission over the Internet is 100% secure.
                 </p>
 
-                <h2>12. Changes to This Policy</h2>
+                <h2>13. Changes to This Policy</h2>
                 <p>
                     We may update this Privacy Policy from time to time. We will notify you of any changes by posting the
                     new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
                 </p>
 
-                <h2>13. Contact Us</h2>
+                <h2>14. Contact Us</h2>
                 <p>
                     If you have any questions about this Privacy Policy, please contact us at:
                 </p>

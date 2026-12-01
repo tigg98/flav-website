@@ -222,6 +222,11 @@ export default function TermsPage() {
                     provision is found unenforceable, the remaining provisions will continue in effect. Our failure
                     to enforce any right does not waive that right.
                 </p>
+                <p>
+                    If you use Flav through ChatGPT, these Terms cover Flav&apos;s part: your account, your cookbook and
+                    the recipes saved to it. Your use of ChatGPT itself is covered by OpenAI&apos;s terms. You can
+                    disconnect Flav from ChatGPT at any time in ChatGPT&apos;s settings.
+                </p>
 
                 <h2>17. Contact</h2>
                 <p>
