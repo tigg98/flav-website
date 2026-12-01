@@ -81,6 +81,13 @@ export async function middleware(request: NextRequest) {
         return NextResponse.rewrite(notFoundUrl)
     }
 
+    // The MCP address and the .well-known documents are for other servers.
+    // They have no flav.app session to refresh, so skip the sign-in check.
+    const path = request.nextUrl.pathname
+    if (path === '/mcp' || path.startsWith('/mcp/') || path.startsWith('/.well-known/')) {
+        return NextResponse.next()
+    }
+
     return await updateSession(request)
 }
 

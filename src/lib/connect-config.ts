@@ -20,7 +20,7 @@ const TEST_GOOGLE_WEB_CLIENT_ID = "";
 // A setting overrides it. Google stays off until its web client id exists.
 const LIVE_APPLE_SERVICES_ID = "com.flav.app.web";
 
-function isTestHost(hostname: string): boolean {
+export function isTestHost(hostname: string): boolean {
     return hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".vercel.app");
 }
 
