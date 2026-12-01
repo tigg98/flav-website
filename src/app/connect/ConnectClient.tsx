@@ -528,7 +528,7 @@ export function ConnectClient() {
                             </form>
 
                             {notice && <p role="alert" style={{ ...smallText, color: "var(--fl-danger)" }}>{notice}</p>}
-                            <p style={smallText}>Forgot your password? Reset it in the Flav app.{(hasApple || hasGoogle) && " New to Flav? Use Apple or Google above."}</p>
+                            <p style={smallText}>Forgot your password? Reset it in the Flav app.{(hasApple || hasGoogle) && ` New to Flav? Use ${hasApple && hasGoogle ? "Apple or Google" : hasApple ? "Apple" : "Google"} above.`}</p>
                         </div>
                         <p style={{ ...smallText, fontSize: 12, lineHeight: "16px", padding: "0 4px" }}>
                             By continuing you agree to the <Link className="fl-link" href="/terms">Terms</Link> and <Link className="fl-link" href="/privacy">Privacy Policy</Link>.

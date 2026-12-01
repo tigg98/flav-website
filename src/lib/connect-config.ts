@@ -15,6 +15,11 @@ const TEST_PROJECT = {
 const TEST_APPLE_SERVICES_ID = "com.flav.app.web";
 const TEST_GOOGLE_WEB_CLIENT_ID = "";
 
+// The Services ID for Sign in with Apple on flav.app (Apple Developer, created
+// Nov 29). Grouped with the app, so the web sign-in reaches the same account.
+// A setting overrides it. Google stays off until its web client id exists.
+const LIVE_APPLE_SERVICES_ID = "com.flav.app.web";
+
 function isTestHost(hostname: string): boolean {
     return hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".vercel.app");
 }
@@ -41,12 +46,12 @@ export function projectFor(hostname: string): ConnectProject {
             googleWebClientId: googleFromSettings || TEST_GOOGLE_WEB_CLIENT_ID,
         };
     }
-    // On flav.app nothing is assumed: a button shows only when its id is set.
+    // On flav.app: the live project. A button shows only when its id is known.
     return {
         url: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
         key: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
         isTest: false,
-        appleServicesId: appleFromSettings,
+        appleServicesId: appleFromSettings || LIVE_APPLE_SERVICES_ID,
         googleWebClientId: googleFromSettings,
     };
 }
