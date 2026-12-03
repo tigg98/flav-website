@@ -17,8 +17,14 @@ const TEST_GOOGLE_WEB_CLIENT_ID = "";
 
 // The Services ID for Sign in with Apple on flav.app (Apple Developer, created
 // Nov 29). Grouped with the app, so the web sign-in reaches the same account.
-// A setting overrides it. Google stays off until its web client id exists.
+// A setting overrides it.
 const LIVE_APPLE_SERVICES_ID = "com.flav.app.web";
+
+// The Google web client for flav.app (Google Cloud project "Food app", created
+// Dec 2). Google gives a person the same id in every client, so this reaches the
+// same account the app's iOS client does. Its only allowed origin is
+// https://flav.app, so previews keep Google off.
+const LIVE_GOOGLE_WEB_CLIENT_ID = "877005061654-v8j1762846rib22mppv7nrnr8st44urn.apps.googleusercontent.com";
 
 export function isTestHost(hostname: string): boolean {
     return hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".vercel.app");
@@ -52,7 +58,7 @@ export function projectFor(hostname: string): ConnectProject {
         key: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
         isTest: false,
         appleServicesId: appleFromSettings || LIVE_APPLE_SERVICES_ID,
-        googleWebClientId: googleFromSettings,
+        googleWebClientId: googleFromSettings || LIVE_GOOGLE_WEB_CLIENT_ID,
     };
 }
 
