@@ -22,6 +22,14 @@ import {
 //    If there is none, they are asked before one is created.
 // 4. They see whose cookbook it is and choose Allow or Cancel.
 //
+// If this browser still holds a sign-in from an earlier visit, the page shows
+// that account and waits for Continue before it asks the server anything. The
+// server sends a person who allowed ChatGPT before straight back, so this is
+// the one place they can see which account is about to be connected.
+//
+// A request lasts ten minutes and works once. When it has run out the page
+// says so and points back to ChatGPT.
+//
 // The page only goes ahead for apps that send people back to an allowed host
 // (see connect-config.ts). Any other app gets a refusal.
 // ---------------------------------------------------------------------------
@@ -32,6 +40,8 @@ type Stage =
     | { kind: "loading" }
     | { kind: "no_request" }
     | { kind: "signin" }
+    | { kind: "confirm_account"; email: string | null; provider: Provider | null }
+    | { kind: "expired" }
     | { kind: "other_app"; name: string; host: string }
     | { kind: "new_account"; provider: Provider; email: string | null }
     | { kind: "allow"; email: string | null; provider: Provider; recipes: number | null }
@@ -76,6 +86,18 @@ const APPLE_SCRIPT = "https://appleid.cdn-apple.com/appleauth/static/jsapi/apple
 const GOOGLE_SCRIPT = "https://accounts.google.com/gsi/client";
 
 const PROVIDER_NAME: Record<Provider, string> = { apple: "Apple", google: "Google", email: "email" };
+
+// How long the sign-in server keeps a connection request open.
+const REQUEST_LIFETIME_MS = 10 * 60 * 1000;
+
+// The states where the person is still deciding, so a request that runs out
+// underneath them should be called out.
+const WAITING_KINDS: ReadonlyArray<Stage["kind"]> = ["signin", "confirm_account", "new_account", "allow"];
+
+function providerOf(user: User): Provider | null {
+    const provider = user.app_metadata?.provider;
+    return provider === "apple" || provider === "google" || provider === "email" ? provider : null;
+}
 
 // The address never changes while the page is open, so there is nothing to subscribe to.
 const subscribeToNothing = () => () => undefined;
@@ -208,12 +230,13 @@ export function ConnectClient() {
         // 1. Who is asking, and where would they send this person afterwards?
         const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
         if (error || !data) {
-            setStage({ kind: "error", message: "This connection request has expired or was already used. Go back to ChatGPT and start again." });
+            setStage({ kind: "expired" });
             return;
         }
         const details = data as unknown as AuthorizationDetails;
 
         // Already allowed earlier: the server answers with where to go, and no request to approve.
+        // The person has seen this account on this visit (they just signed in, or pressed Continue).
         if (details.redirect_url && !details.authorization_id) {
             if (isAllowedRedirect(details.redirect_url)) {
                 setStage({ kind: "leaving" });
@@ -282,11 +305,24 @@ export function ConnectClient() {
         let cancelled = false;
         supabase.auth.getSession().then(({ data }) => {
             if (cancelled) return;
-            if (data.session) void advance(data.session);
+            // A sign-in left over from an earlier visit: show whose it is and wait.
+            // Going ahead without asking could send them back to ChatGPT unseen.
+            if (data.session) setStage({ kind: "confirm_account", email: data.session.user.email ?? null, provider: providerOf(data.session.user) });
             else setStage({ kind: "signin" });
         });
         return () => { cancelled = true; };
-    }, [project, configured, authorizationId, advance]);
+    }, [project, configured, authorizationId]);
+
+    // The request was made just before this page opened, so once its lifetime
+    // has passed here it is gone on the server too. Say so instead of letting
+    // someone sign in or press Allow on a dead request.
+    useEffect(() => {
+        if (!project || !configured || !authorizationId) return;
+        const timer = window.setTimeout(() => {
+            setStage((current) => (WAITING_KINDS.includes(current.kind) ? { kind: "expired" } : current));
+        }, REQUEST_LIFETIME_MS);
+        return () => window.clearTimeout(timer);
+    }, [project, configured, authorizationId]);
 
     // What to draw. The first three cases come straight from the address.
     const shown: Stage =
@@ -430,6 +466,19 @@ export function ConnectClient() {
         setStage({ kind: "signin" });
     }
 
+    async function continueAsSignedIn() {
+        const supabase = supabaseRef.current;
+        if (!supabase) return;
+        setBusy(true);
+        const { data } = await supabase.auth.getSession();
+        setBusy(false);
+        if (!data.session) {
+            setStage({ kind: "signin" });
+            return;
+        }
+        await advance(data.session);
+    }
+
     async function createCookbook() {
         const supabase = supabaseRef.current;
         if (!supabase) return;
@@ -453,6 +502,12 @@ export function ConnectClient() {
         const next = (data as { redirect_url?: string } | null)?.redirect_url;
         if (error || !next || !isAllowedRedirect(next)) {
             setBusy(false);
+            // A request the server no longer knows has run out or was already used.
+            const status = (error as { status?: number } | null)?.status;
+            if (error && typeof status === "number" && status >= 400 && status < 500 && status !== 401 && status !== 429) {
+                setStage({ kind: "expired" });
+                return;
+            }
             setStage({ kind: "error", message: "Something went wrong finishing the connection. Go back to ChatGPT and start again." });
             return;
         }
@@ -534,6 +589,31 @@ export function ConnectClient() {
                             By continuing you agree to the <Link className="fl-link" href="/terms">Terms</Link> and <Link className="fl-link" href="/privacy">Privacy Policy</Link>.
                         </p>
                     </>
+                )}
+
+                {shown.kind === "confirm_account" && (
+                    <div className="fl-card" style={card}>
+                        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                            <h1 className="fl-heading">Connect this account?</h1>
+                            <p style={bodyText}>ChatGPT wants to connect to your cookbook. You&apos;re already signed in here.</p>
+                        </div>
+                        <div style={infoBox}>
+                            <div style={infoLabel}>Signed in as</div>
+                            <div style={infoValue}>{shown.email ?? (shown.provider ? `Signed in with ${PROVIDER_NAME[shown.provider]}` : "A Flav account")}</div>
+                        </div>
+                        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                            <button type="button" disabled={busy} className="fl-btn fl-btn-ink" style={wideButton} onClick={() => void continueAsSignedIn()}>Continue</button>
+                            <button type="button" disabled={busy} className="fl-btn fl-btn-soft" style={wideButton} onClick={() => void switchAccount()}>Not you? Switch account</button>
+                        </div>
+                    </div>
+                )}
+
+                {shown.kind === "expired" && (
+                    <div className="fl-card" style={card}>
+                        <h1 className="fl-heading">This request timed out</h1>
+                        <p style={bodyText} role="alert">Connection requests last 10 minutes and work once. Go back to ChatGPT and connect Flav again.</p>
+                        <p style={smallText}>You can close this page.</p>
+                    </div>
                 )}
 
                 {shown.kind === "new_account" && (
