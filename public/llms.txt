@@ -41,5 +41,8 @@ Key facts:
 - [How do I get the recipe from a TikTok when it's only in the text on screen?](https://flav.app/guides/tiktok-recipe-only-on-screen-text): check for a written version, screenshot each piece of text, copy the words out, check the numbers, and what Flav does with a video like this
 - [Is there a free way to save recipes from TikTok?](https://flav.app/guides/free-way-to-save-tiktok-recipes): a note or a recipe app's free plan, what Flav's free plan includes, where paying starts, and looking at a recipe at flav.app/try first
 - [How do I double or halve a recipe from TikTok?](https://flav.app/guides/double-or-halve-a-tiktok-recipe): get amounts first, multiply the main ingredients, go easier on salt and spice, change the pan and the time by eye, and be stricter with baking
-- [All guides](https://flav.app/guides): the sixteen guides on one page
+- [How do I turn a TikTok video into a written recipe?](https://flav.app/guides/turn-a-tiktok-video-into-a-written-recipe): find where the recipe is (the caption, the talking or the text on screen), what to do for each one by hand, and what Flav does with each kind
+- [How do I meal prep from TikTok recipes?](https://flav.app/guides/meal-prep-from-tiktok-recipes): pick two or three recipes that keep, get each one written down, scale, shop once, cook the slow things first, then cool, pack and label
+- [How do I know if a TikTok recipe will actually work?](https://flav.app/guides/tell-if-a-tiktok-recipe-will-work): five checks before you shop, being stricter with baking, and doing the first cook as a test
+- [All guides](https://flav.app/guides): the nineteen guides on one page
 - [App Store listing](https://apps.apple.com/us/app/flav/id6759994122)
