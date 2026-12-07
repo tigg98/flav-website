@@ -135,8 +135,8 @@ export default function NewCampaignPage() {
 
             router.push("/ads/campaigns");
             router.refresh();
-        } catch (err: any) {
-            setError(err.message);
+        } catch (err) {
+            setError((err as Error).message);
         } finally {
             setLoading(false);
         }

@@ -93,8 +93,8 @@ export default function BillingPage() {
             if (data.url) {
                 window.location.href = data.url;
             }
-        } catch (err: any) {
-            setError(err.message || "Failed to start checkout. Please try again.");
+        } catch (err) {
+            setError((err as Error).message || "Failed to start checkout. Please try again.");
             setIsAddingFunds(false);
         }
     };

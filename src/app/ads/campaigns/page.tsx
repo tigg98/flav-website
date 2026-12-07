@@ -50,7 +50,7 @@ export default async function CampaignsPage() {
 
     // Get ad events for each campaign
     const campaignIds = campaigns?.map((c) => c.id) || [];
-    let campaignStats: Record<string, { impressions: number; clicks: number; saves: number }> = {};
+    const campaignStats: Record<string, { impressions: number; clicks: number; saves: number }> = {};
 
     if (campaignIds.length > 0) {
         const { data: events } = await supabase

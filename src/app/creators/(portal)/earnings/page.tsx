@@ -135,7 +135,7 @@ export default function EarningsPage() {
                     <div className="p-6 rounded-2xl bg-gradient-to-br from-[#E07A5F] to-rose-600 text-white shadow-lg">
                         <h2 className="text-xl font-bold mb-2">Flav Pro</h2>
                         <p className="text-white/90 text-sm mb-4">
-                            You're saving 0% in platform fees because you are a Pro member.
+                            You&apos;re saving 0% in platform fees because you are a Pro member.
                         </p>
                         <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 rounded-full text-xs font-bold backdrop-blur">
                             Savings: $248.00 this month

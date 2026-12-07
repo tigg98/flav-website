@@ -90,8 +90,8 @@ export default function BillingPage() {
             if (data.url) {
                 window.location.href = data.url;
             }
-        } catch (err: any) {
-            setError(err.message || "Failed to start checkout");
+        } catch (err) {
+            setError((err as Error).message || "Failed to start checkout");
             setIsProcessing(false);
         }
     };
@@ -112,8 +112,8 @@ export default function BillingPage() {
             if (data.url) {
                 window.location.href = data.url;
             }
-        } catch (err: any) {
-            setError(err.message || "Failed to open billing portal");
+        } catch (err) {
+            setError((err as Error).message || "Failed to open billing portal");
             setIsProcessing(false);
         }
     };

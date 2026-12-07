@@ -127,7 +127,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     const recentCampaigns = campaigns?.slice(0, 5) || []
 
     // Generate Chart Data based on Range
-    let chartData = []
+    const chartData = []
 
     // Helper to generate fake historical data based on current totals
     // (In production this would be a real day-by-day query)
