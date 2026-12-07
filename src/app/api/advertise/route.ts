@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: Request) {
     try {
         const { companyName, contactName, email, website, budget, message } = await request.json();
@@ -27,6 +25,17 @@ export async function POST(request: Request) {
             '25k-100k': '$25,000 – $100,000',
             '100k+': '$100,000+',
         };
+
+        // Built here, not at load, so a build or a deploy without the key still works.
+        const apiKey = process.env.RESEND_API_KEY;
+        if (!apiKey) {
+            console.error('Advertise API: RESEND_API_KEY is not set.');
+            return NextResponse.json(
+                { error: 'Failed to send request. Please try again.' },
+                { status: 503 }
+            );
+        }
+        const resend = new Resend(apiKey);
 
         const { error: emailError } = await resend.emails.send({
             from: 'Flav Advertising <ads@flav.app>',
