@@ -325,7 +325,7 @@ export default function AdvertisePage() {
                                 Request advertiser access
                             </h2>
                             <p className="text-lg text-[var(--color-neutral-600)]">
-                                Tell us about your brand and we'll be in touch within 48 hours.
+                                Tell us about your brand and we&apos;ll be in touch within 48 hours.
                             </p>
                         </div>
 

@@ -27,7 +27,7 @@ export default function LoginPage() {
 
                 <div className="text-center text-sm">
                     <p className="text-[var(--color-neutral-500)]">
-                        Don't have an account?{' '}
+                        Don&apos;t have an account?{' '}
                         <Link href="/signup" className="font-semibold text-[var(--color-primary-600)] hover:text-[var(--color-primary-500)]">
                             Sign up
                         </Link>

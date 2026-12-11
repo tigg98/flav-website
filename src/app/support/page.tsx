@@ -187,7 +187,7 @@ export default function SupportPage() {
                             Still need help?
                         </h2>
                         <p className="text-lg text-white/80 mb-8">
-                            Our support team is here for you. Send us a message and we'll get back to you within 24 hours.
+                            Our support team is here for you. Send us a message and we&apos;ll get back to you within 24 hours.
                         </p>
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Button variant="secondary" size="lg" asChild>
@@ -214,7 +214,7 @@ export default function SupportPage() {
                                 Contact Support
                             </h2>
                             <p className="text-[var(--color-neutral-600)]">
-                                Can't find what you're looking for? Send us a message.
+                                Can&apos;t find what you&apos;re looking for? Send us a message.
                             </p>
                         </div>
 
@@ -227,7 +227,7 @@ export default function SupportPage() {
                                 </div>
                                 <h3 className="text-2xl font-bold mb-2 text-[var(--color-secondary-700)]">Message Sent!</h3>
                                 <p className="text-[var(--color-secondary-600)]">
-                                    We've received your message and will respond within 24 hours.
+                                    We&apos;ve received your message and will respond within 24 hours.
                                 </p>
                             </div>
                         ) : (

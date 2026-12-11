@@ -16,7 +16,7 @@ const initialState = {
 export function AuthForm({ type }: AuthFormProps) {
     const isLogin = type === 'login'
     const action = isLogin ? login : signup
-    const [state, formAction, isPending] = useActionState(async (state: any, payload: FormData) => {
+    const [state, formAction, isPending] = useActionState(async (_state: typeof initialState, payload: FormData) => {
         const result = await action(payload);
         if (result?.error) {
             return { error: result.error }

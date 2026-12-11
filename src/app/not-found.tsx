@@ -7,7 +7,7 @@ export default function NotFound() {
             <div className="text-8xl mb-6">🍳</div>
             <h1 className="text-4xl font-bold mb-4">Page Not Found</h1>
             <p className="text-[var(--color-neutral-500)] text-lg mb-8 max-w-md">
-                Oops! The page you're looking for doesn't exist or has been moved.
+                Oops! The page you&apos;re looking for doesn&apos;t exist or has been moved.
             </p>
             <div className="flex gap-4">
                 <Link href="/">

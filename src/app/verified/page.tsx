@@ -274,7 +274,7 @@ export default function VerifiedPage() {
                             Choose your tier
                         </h2>
                         <p className="text-lg text-[var(--color-neutral-600)] max-w-2xl mx-auto">
-                            Start free and upgrade when you're ready to take your creator journey to the next level.
+                            Start free and upgrade when you&apos;re ready to take your creator journey to the next level.
                         </p>
                     </div>
 

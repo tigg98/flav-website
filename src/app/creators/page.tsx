@@ -235,7 +235,7 @@ export default function CreatorsPage() {
                                 Track your earnings in real time
                             </h2>
                             <p className="text-lg text-[var(--color-neutral-300)] mb-6">
-                                See exactly how much you're making. Net earnings, pending payouts, and fee savings—all in one beautiful dashboard.
+                                See exactly how much you&apos;re making. Net earnings, pending payouts, and fee savings—all in one beautiful dashboard.
                             </p>
                             <ul className="space-y-3 mb-8">
                                 {[
@@ -317,7 +317,7 @@ export default function CreatorsPage() {
                             How to get started
                         </h2>
                         <p className="text-lg text-[var(--color-neutral-600)] max-w-2xl mx-auto">
-                            From download to earning, here's your path to becoming a Flav creator.
+                            From download to earning, here&apos;s your path to becoming a Flav creator.
                         </p>
                     </div>
 

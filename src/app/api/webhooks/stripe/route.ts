@@ -38,8 +38,8 @@ export async function POST(request: Request) {
         }
 
         event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
-    } catch (err: any) {
-        console.error('Webhook signature verification failed:', err.message);
+    } catch (err) {
+        console.error('Webhook signature verification failed:', (err as Error).message);
         return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
     }
 

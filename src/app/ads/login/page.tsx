@@ -97,7 +97,7 @@ export default function AdsLoginPage() {
 
                     <div className="mt-6 pt-6 border-t border-[var(--color-neutral-200)] text-center">
                         <p className="text-sm text-[var(--color-neutral-600)]">
-                            Don't have an account?{" "}
+                            Don&apos;t have an account?{" "}
                             <Link href="/ads/signup" className="text-[var(--color-primary-600)] font-semibold hover:underline">
                                 Create one
                             </Link>
