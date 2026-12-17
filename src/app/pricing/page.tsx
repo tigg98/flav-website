@@ -24,12 +24,12 @@ const plus = [
     "Everything in Free",
     "Recipes from videos that never wrote them down",
     "No monthly import limit",
-    "Plan the week from your cookbook",
+    "Plan dinners from saved recipes and combine groceries",
     "More questions to Ask Flav while you cook",
 ];
 
 const faqs = [
-    { q: "What counts as an import?", a: "Each video or recipe link Flav reads for you." },
+    { q: "What counts as an import?", a: "Imports from videos and recipe pages count toward your monthly limit. Saving from ChatGPT uses the same allowance." },
     { q: "What is a video read?", a: "When a TikTok doesn't have the recipe written down, Flav writes it from what's said in the video. Amounts nobody said out loud are marked as estimates. It works on TikToks that have captions." },
     { q: "What happens at ten?", a: "Everything you saved stays. New imports open up again next month, or straight away with Flav+." },
     { q: "How do I cancel?", a: "Flav+ is billed by Apple. On your iPhone open Settings, tap your name, then Subscriptions, then Flav. You keep Flav+ until the end of the period you paid for." },
@@ -54,7 +54,7 @@ export default function PricingPage() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 640 }}>
                     <h1 className="fl-h1">Cook from your feed for free.</h1>
                     <p className="fl-lead">
-                        The cookbook, Cook Mode and grocery list cost nothing. Flav+ is for when {FLAV.freeImportsPerMonth} recipes a month isn&apos;t enough.
+                        The cookbook, Cook Mode and grocery list cost nothing. Get {FLAV.freeImportsPerMonth} free imports a month. Flav+ adds unlimited imports, weekly planning and help while you cook.
                     </p>
                 </div>
 
@@ -75,8 +75,8 @@ export default function PricingPage() {
                         </div>
                         <div className="fl-rows" style={{ display: "flex", flexDirection: "column" }}>
                             {[
-                                ["Monthly", FLAV.prices.monthly],
                                 ["Yearly", FLAV.prices.yearly],
+                                ["Monthly", FLAV.prices.monthly],
                                 ["Once, for good", FLAV.prices.lifetime],
                             ].map(([label, price]) => (
                                 <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "12px 0" }}>
@@ -85,6 +85,7 @@ export default function PricingPage() {
                                 </div>
                             ))}
                         </div>
+                        <p className="fl-body">Annual billing saves {Math.round((1 - Number(FLAV.priceNumbers.yearly) / (12 * Number(FLAV.priceNumbers.monthly))) * 100)}% compared with 12 monthly payments at US prices.</p>
                         <List items={plus} />
                         <a href={appStoreUrl("web-pricing-plus")} className="fl-btn fl-btn-ink" style={{ marginTop: "auto" }}>
                             Get Flav+ in the app

@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/flav/JsonLd";
 import { FLAV, appStoreUrl } from "@/lib/flav-config";
 
 export const metadata: Metadata = {
-    title: { absolute: "Flav: any cooking video, written down" },
+    title: { absolute: "Flav: Turn a TikTok into a recipe" },
     description:
         "Share a TikTok to Flav and get the ingredients, steps and timers in your own cookbook, then cook it hands free. Free on iPhone for 10 recipes a month.",
     alternates: { canonical: "https://flav.app" },
@@ -88,17 +88,18 @@ export default function HomePage() {
                         <span className="fl-dot-inline" aria-hidden="true" />
                         TikTok to recipe
                     </span>
-                    <h1 id="hero-h" className="fl-display">Any cooking video, written down.</h1>
+                    <h1 id="hero-h" className="fl-display">Turn a TikTok into a recipe you can cook.</h1>
                     <p className="fl-lead" style={{ maxWidth: 520, fontSize: 19, lineHeight: "28px" }}>
-                        Share a TikTok to Flav. It writes the ingredients, the steps and the timers, keeps them in your cookbook, and walks you through them while you cook.
+                        Paste a public TikTok or recipe page to see the ingredients and steps. Save it on your iPhone for hands-free cooking with timers.
                     </p>
                     <div style={{ maxWidth: 540 }}>
                         <LinkForm id="hero-link" />
+                        <Link className="fl-link inline-block mt-4" href="/cook/lemon-tuna">No link handy? Try a sample recipe</Link>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", fontSize: 13, fontWeight: 600, color: "var(--fl-muted)" }}>
-                        <span>Try it here, no app needed</span>
+                        <span>3 web previews a day</span>
                         <span aria-hidden="true" className="fl-hide-sm">·</span>
-                        <span>Free for {FLAV.freeImportsPerMonth} recipes a month</span>
+                        <span>{FLAV.freeImportsPerMonth} free imports a month in the app</span>
                         <span aria-hidden="true" className="fl-hide-sm">·</span>
                         <span>iPhone, Watch and Lock Screen</span>
                     </div>

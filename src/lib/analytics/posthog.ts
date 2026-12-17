@@ -7,14 +7,26 @@ export function initPostHog() {
     const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
     const host = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
-    if (!key) return;
+    // Keep tracking off under the published no-analytics policy.
+    if (!key || process.env.NEXT_PUBLIC_FLAV_ANALYTICS_ENABLED !== "true") return;
 
     posthog.init(key, {
         api_host: host,
         person_profiles: "identified_only",
         capture_pageview: false, // We handle this manually for SPA navigation
         capture_pageleave: true,
-        autocapture: true,
+        autocapture: false,
+        disable_session_recording: true,
+        before_send: (event) => {
+            if (!event) return null;
+            for (const key of Object.keys(event.properties)) {
+                const val = event.properties[key];
+                if (typeof val === "string" && /url|referrer|pathname/i.test(key)) {
+                    event.properties[key] = val.split(/[?#]/)[0].replace(/\/join\/[^/]+/, "/join/redacted");
+                }
+            }
+            return event;
+        },
     });
 }
 

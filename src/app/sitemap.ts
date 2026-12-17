@@ -1,3 +1,4 @@
+import { dinners } from '@/lib/dinners';
 import type { MetadataRoute } from 'next';
 import { blogPosts } from './blog/blog-data';
 import { competitors } from './compare/competitor-data';
@@ -20,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...(SHOW_FLAV_PLUS
             ? [{ route: '/pricing', changeFrequency: 'weekly' as const, priority: 0.9 }]
             : []),
+        ...dinners.map(d => ({ route: '/cook/' + d.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
+        { route: '/chatgpt', changeFrequency: 'monthly', priority: 0.7 },
         { route: '/try', changeFrequency: 'monthly', priority: 0.8 },
         { route: '/guides', changeFrequency: 'weekly', priority: 0.8 },
         { route: '/features/meal-plan', changeFrequency: 'monthly', priority: 0.7 },

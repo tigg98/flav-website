@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { initPostHog, trackPageView } from "@/lib/analytics/posthog";
 
 function PostHogPageTracker() {
     const pathname = usePathname();
-    const searchParams = useSearchParams();
+
 
     React.useEffect(() => {
         initPostHog();
@@ -14,12 +14,9 @@ function PostHogPageTracker() {
 
     React.useEffect(() => {
         if (pathname) {
-            const url = searchParams?.toString()
-                ? `${pathname}?${searchParams.toString()}`
-                : pathname;
-            trackPageView(url);
+            trackPageView(pathname);
         }
-    }, [pathname, searchParams]);
+    }, [pathname]);
 
     return null;
 }

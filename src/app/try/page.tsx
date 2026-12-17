@@ -36,7 +36,7 @@ const FAQ = [
     },
     {
         q: "What if the recipe is spoken, not written?",
-        a: "The web version reads the caption, so it cannot pull a recipe that is only said out loud. Check the creator's pinned comment or the link in their bio for the written version.",
+        a: "The web version reads the caption, so it cannot pull a recipe that is only said out loud. In the iPhone app, Flav+ can use a TikTok caption track to write down spoken instructions. Your first video read is free.",
     },
     {
         q: "Do recipe websites work?",

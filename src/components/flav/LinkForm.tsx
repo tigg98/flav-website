@@ -9,7 +9,7 @@ import { useState } from "react";
  */
 export function LinkForm({
     id = "link",
-    placeholder = "Paste a TikTok link",
+    placeholder = "Paste a TikTok or recipe link",
     button = "Get recipe",
     initial = "",
     onSubmitUrl,

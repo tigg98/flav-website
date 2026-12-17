@@ -1,3 +1,4 @@
+import { dinners } from "@/lib/dinners";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -97,6 +98,17 @@ export default async function RecipeCategoryPage({ params }: Props) {
                 </div>
             </section>
 
+            {["meal-prep", "high-protein"].includes(category) && (
+                <section className="mx-auto max-w-5xl px-6 py-10">
+                    <h2 className="text-3xl font-bold">Three dinners to try</h2>
+                    <div className="mt-5 grid gap-4 md:grid-cols-3">
+                        {dinners.map(d => <Link key={d.slug} href={"/cook/" + d.slug} className="rounded-2xl bg-white p-5 shadow-sm">
+                            <strong>{d.title}</strong><p>{d.minutes} min · Serves 2</p>
+                            <span className="fl-link">View recipe</span>
+                        </Link>)}
+                    </div>
+                </section>
+            )}
             {/* How Flav helps */}
             <section className="py-16 md:py-24 bg-white dark:bg-neutral-950 border-y border-neutral-100 dark:border-neutral-800">
                 <div className="container-main">
@@ -111,14 +123,14 @@ export default async function RecipeCategoryPage({ params }: Props) {
                             <div className="text-3xl mb-4">📲</div>
                             <h3 className="font-bold mb-2">Import Instantly</h3>
                             <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                                Paste any TikTok link. Flav's AI extracts the full recipe in under 10 seconds.
+                                Paste a public TikTok or recipe page to get the ingredients and steps.
                             </p>
                         </div>
                         <div className="text-center p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900">
                             <div className="text-3xl mb-4">🤖</div>
                             <h3 className="font-bold mb-2">AI Nutrition Info</h3>
                             <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                                Get automatic calorie counts, macro breakdowns, and nutrition facts for every recipe.
+                                Ask Flav+ for estimated calories and macros per serving.
                             </p>
                         </div>
                         <div className="text-center p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900">

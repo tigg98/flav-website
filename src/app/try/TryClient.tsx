@@ -1,5 +1,7 @@
 "use client";
 
+import { RecipeHandoff } from "@/components/flav/RecipeHandoff";
+import { posthog } from "@/lib/analytics/posthog";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -202,9 +204,7 @@ function RecipeCard({ res }: { res: TryResponse }) {
                 <span className="text-[17px] font-extrabold" style={{ letterSpacing: "-0.03em" }}>
                     Keep it, and cook it step by step.
                 </span>
-                <a href={APP_URL} className="fl-btn fl-btn-ink">
-                    Save it in Flav
-                </a>
+                {original ? <RecipeHandoff key={original} url={original} campaign="web-try" /> : <AppButton label="Get Flav" />}
             </div>
         </article>
     );
@@ -339,6 +339,10 @@ export function TryClient({ enabled }: { enabled: boolean }) {
             const data = (await r.json()) as TryResponse;
             if (inflight.current !== ac) return;
             setView({ kind: "done", res: data });
+            if (posthog.__loaded) posthog.capture("web_preview_result", {
+                result: data.status, platform: data.source?.platform,
+                usable: !!data.recipe?.ingredients.length && !!data.recipe?.steps.length,
+            });
             if (data.status !== "error" && typeof data.remainingToday === "number") setRemaining(data.remainingToday);
         } catch {
             if (inflight.current !== ac) return;
@@ -368,7 +372,7 @@ export function TryClient({ enabled }: { enabled: boolean }) {
         <>
             <LinkForm
                 id="try-link"
-                placeholder="Paste a TikTok link"
+                placeholder="Paste a TikTok or recipe link"
                 initial={paramUrl}
                 onSubmitUrl={(url) => void run(url)}
                 busy={busy}

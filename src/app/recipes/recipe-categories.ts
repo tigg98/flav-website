@@ -18,7 +18,7 @@ export const recipeCategories: Record<string, RecipeCategory> = {
         relatedCategories: ["meal-prep", "keto", "healthy", "fitness-meals"],
         faq: [
             { question: "How much protein should I eat per day?", answer: "Most nutritionists recommend 0.7–1g of protein per pound of body weight for active individuals. Flav's AI can help you find recipes that hit your daily protein targets." },
-            { question: "What are the best high protein foods for meal prep?", answer: "Chicken breast, ground turkey, eggs, Greek yogurt, tofu, lentils, and salmon are meal prep staples. On Flav, you can filter recipes by protein content and save your favorites into meal prep collections." },
+            { question: "What are the best high protein foods for meal prep?", answer: "Chicken breast, ground turkey, eggs, Greek yogurt, tofu, lentils, and salmon are meal prep staples. Save favorites to your cookbook and add their ingredients to your grocery list." },
         ],
     },
     "keto": {
