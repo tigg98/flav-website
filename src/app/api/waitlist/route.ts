@@ -3,7 +3,6 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import crypto from 'crypto';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 function generateReferralCode(): string {
     return crypto.randomBytes(4).toString('hex'); // 8-char hex code
@@ -136,7 +135,7 @@ export async function POST(request: Request) {
         const signups = await signupsInLastDay(supabase).catch(() => Infinity);
         if (process.env.RESEND_API_KEY && signups <= DAILY_SIGNUP_CAP) {
             try {
-                const { error: emailError } = await resend.emails.send({
+                const { error: emailError } = await new Resend(process.env.RESEND_API_KEY).emails.send({
                     from: 'Flav <welcome@flav.app>',
                     to: email,
                     template: {

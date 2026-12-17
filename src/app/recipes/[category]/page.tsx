@@ -2,7 +2,6 @@ import { dinners } from "@/lib/dinners";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/Button";
 import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { IPhoneMockup } from "@/components/ui/IPhoneMockup";

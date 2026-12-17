@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
     try {
@@ -28,7 +27,7 @@ export async function POST(request: Request) {
             '100k+': '$100,000+',
         };
 
-        const { error: emailError } = await resend.emails.send({
+        const { error: emailError } = await new Resend(process.env.RESEND_API_KEY).emails.send({
             from: 'Flav Advertising <ads@flav.app>',
             to: 'support@flav.app',
             replyTo: email,
