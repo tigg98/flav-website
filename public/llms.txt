@@ -41,5 +41,11 @@ Key facts:
 - [How do I get the recipe from a TikTok when it's only in the text on screen?](https://flav.app/guides/tiktok-recipe-only-on-screen-text): check for a written version, screenshot each piece of text, copy the words out, check the numbers, and what Flav does with a video like this
 - [Is there a free way to save recipes from TikTok?](https://flav.app/guides/free-way-to-save-tiktok-recipes): a note or a recipe app's free plan, what Flav's free plan includes, where paying starts, and looking at a recipe at flav.app/try first
 - [How do I double or halve a recipe from TikTok?](https://flav.app/guides/double-or-halve-a-tiktok-recipe): get amounts first, multiply the main ingredients, go easier on salt and spice, change the pan and the time by eye, and be stricter with baking
-- [All guides](https://flav.app/guides): the sixteen guides on one page
+- [How do I turn a TikTok video into a written recipe?](https://flav.app/guides/turn-a-tiktok-video-into-a-written-recipe): find where the recipe is (the caption, the talking or the text on screen), what to do for each one by hand, and what Flav does with each kind
+- [How do I meal prep from TikTok recipes?](https://flav.app/guides/meal-prep-from-tiktok-recipes): pick two or three recipes that keep, get each one written down, scale, shop once, cook the slow things first, then cool, pack and label
+- [How do I know if a TikTok recipe will actually work?](https://flav.app/guides/tell-if-a-tiktok-recipe-will-work): five checks before you shop, being stricter with baking, and doing the first cook as a test
+- [What do I do with hundreds of saved TikTok recipes I never cook?](https://flav.app/guides/saved-tiktok-recipes-never-cook-them): why saved videos don't get cooked, picking one for this week, getting it written down, giving it a night, shopping for it, and doing one a week
+- [Is there an app that makes a grocery list from TikTok recipes?](https://flav.app/guides/app-that-makes-a-grocery-list-from-tiktok-recipes): the two jobs the app has to do, what to check before you rely on one, the by-hand way with Reminders on iPhone, and what Flav saves in each case
+- [How do I cook a TikTok recipe hands-free, step by step with timers?](https://flav.app/guides/cook-a-tiktok-recipe-step-by-step-with-timers): numbered steps first, setting the iPhone screen to stay on longer, asking Siri for timers, one step at a time, and Flav's Cook Mode
+- [All guides](https://flav.app/guides): the twenty-two guides on one page
 - [App Store listing](https://apps.apple.com/us/app/flav/id6759994122)
