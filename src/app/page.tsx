@@ -94,7 +94,10 @@ export default function HomePage() {
                     </p>
                     <div style={{ maxWidth: 540 }}>
                         <LinkForm id="hero-link" />
-                        <Link className="fl-link inline-block mt-4" href="/cook/lemon-tuna">No link handy? Try a sample recipe</Link>
+                        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
+                            <Link className="fl-link" href="/cook">Pick a quick dinner</Link>
+                            <Link className="fl-link" href="/chatgpt">Save from ChatGPT</Link>
+                        </div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", fontSize: 13, fontWeight: 600, color: "var(--fl-muted)" }}>
                         <span>3 web previews a day</span>

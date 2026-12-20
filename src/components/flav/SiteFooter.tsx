@@ -12,6 +12,7 @@ const cols = [
             { href: "/try", label: "Try it on a link" },
             { href: "/pricing", label: "Pricing" },
             { href: "/guides", label: "Guides" },
+            { href: "/cook", label: "Quick dinners for two" },
             { href: "/chatgpt", label: "Flav in ChatGPT" },
         ],
     },

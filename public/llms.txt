@@ -2,6 +2,9 @@
 
 > Flav is an iPhone app that saves recipes from TikTok and recipe web pages. You share a cooking video to Flav from the iPhone share sheet, or paste its link, and Flav reads the caption and the page and saves the recipe (title, ingredients with quantities, steps in order, and the video link) to a private cookbook. Cook Mode then walks you through the steps with timers.
 
+- [Save ChatGPT recipes](https://flav.app/chatgpt) with the connected Flav app. Each requested save makes a private copy and uses one free import on the free plan.
+- [Quick dinners for two](https://flav.app/cook) with ingredient amounts, steps and links to open in Flav.
+
 Key facts:
 
 - iPhone only. Not available on Android.

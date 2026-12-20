@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...(SHOW_FLAV_PLUS
             ? [{ route: '/pricing', changeFrequency: 'weekly' as const, priority: 0.9 }]
             : []),
+        { route: '/cook', changeFrequency: 'monthly', priority: 0.8 },
         ...dinners.map(d => ({ route: '/cook/' + d.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
         { route: '/chatgpt', changeFrequency: 'monthly', priority: 0.7 },
         { route: '/try', changeFrequency: 'monthly', priority: 0.8 },
