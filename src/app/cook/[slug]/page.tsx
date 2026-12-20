@@ -14,16 +14,25 @@ export async function generateMetadata({params}: Props) {
     const d = dinners.find(item => item.slug === slug);
     if (!d) notFound();
     const meta = kitchenMetadata("/cook/" + slug, d.title + " for two in " + d.minutes + " minutes", d.description);
-    return { ...meta, openGraph: { ...meta.openGraph, images: [{ url: d.image, width: 1200, height: 900, alt: d.title }] } };
+    const images = [{ url: d.image, width: 1200, height: 900, alt: d.title }];
+    return {
+        ...meta,
+        openGraph: { ...meta.openGraph, images },
+        twitter: { ...meta.twitter, card: "summary_large_image" as const, images },
+    };
 }
 export default async function Dinner({params}: Props) {
     const {slug} = await params;
     const d = dinners.find(item=>item.slug===slug);
     if (!d) notFound();
     const url = "https://flav.app/cook/" + slug;
+    const related = dinners.filter(other => other.slug !== slug)
+        .sort((a, b) => Number(b.method === d.method) - Number(a.method === d.method)
+            || Math.abs(a.minutes - d.minutes) - Math.abs(b.minutes - d.minutes))
+        .slice(0, 3);
     const prompt = [
         "Adapt this dinner for two. Ask me what I want to change first. Show the revised ingredients and steps before saving. Only save to my Flav cookbook after I confirm.",
-        d.title, ...d.ingredients, ...d.steps,
+        d.title, url, ...d.ingredients, ...d.steps,
     ].join("\n");
     return <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
         <JsonLd data={{
@@ -35,10 +44,15 @@ export default async function Dinner({params}: Props) {
             recipeIngredient:d.ingredients,
             recipeInstructions:d.steps.map((text,i)=>({"@type":"HowToStep",position:i+1,text,url:url+"#step-"+(i+1)})),
         }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Quick dinners", item: "https://flav.app/cook" },
+                { "@type": "ListItem", position: 2, name: d.title, item: url }
+            ] }} />
         <p className="fl-eyebrow"><Link href="/cook" className="fl-link">Quick dinners</Link> · {d.minutes} min · Serves 2</p>
         <h1 className="fl-title">{d.title}</h1>
         <p>{d.description}</p>
-        <RecipeHandoff url={url} campaign={"web-" + slug}/>
+        <RecipeHandoff title={d.title} url={url} campaign={"web-" + slug}/>
         <Image src={d.image} alt={d.title} width={1200} height={900} priority sizes="(max-width: 672px) 100vw, 624px" className="w-full rounded-2xl" />
         <h2 className="text-xl font-bold">Ingredients</h2>
         <ul className="list-disc space-y-2 pl-5">{d.ingredients.map(line=><li key={line}>{line}</li>)}</ul>
@@ -48,7 +62,7 @@ export default async function Dinner({params}: Props) {
         <p>Copy the recipe and ask for a swap. <Link href="/chatgpt" className="fl-link">Connect Flav</Link> to save the result.</p>
         <ChatGPTPrompt source={slug} prompt={prompt} />
         <h2 className="text-xl font-bold">More dinners for two</h2>
-        {dinners.filter(other => other.slug !== slug).map(other => (
+        {related.map(other => (
             <Link key={other.slug} className="fl-link" href={"/cook/" + other.slug}>{other.title} · {other.minutes} min</Link>
         ))}
     </main>;

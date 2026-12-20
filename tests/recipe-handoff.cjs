@@ -6,7 +6,7 @@ const {renderToStaticMarkup:render}=require("react-dom/server"), React=require("
 const {extractJsonLdRecipe}=require('../src/lib/try/jsonld');
 const page=require('../src/app/cook/[slug]/page');
 (async()=>{
-const slugs=page.generateStaticParams();assert.equal(slugs.length,3)
+const slugs=page.generateStaticParams();assert.equal(slugs.length,23);assert.equal(new Set(slugs.map(d=>d.slug)).size,slugs.length)
 for(const params of slugs){
  const html=render(await page.default({params:Promise.resolve(params)}));
  const result=extractJsonLdRecipe(html).recipe;
@@ -48,4 +48,45 @@ test("every dinner has its own search preview and a complete confirmation-first 
         for(const line of [...d.ingredients,...d.steps]) assert.ok(prompt.includes(line));
         assert.match(html,/href="\/chatgpt"/);
     }
+});
+
+test("public recipes have working previews, share controls and step links",async()=>{
+    const sharp=require('sharp');
+    for(const d of require('../src/lib/dinners').dinners){
+        const props={params:Promise.resolve({slug:d.slug})};
+        const html=render(await page.default(props));
+        const meta=await page.generateMetadata(props);
+        const preview=await sharp(path.join(__dirname,'../public',d.image)).metadata();
+        assert.equal(preview.width,1200);
+        assert.equal(preview.height,900);
+        assert.equal(meta.twitter.images[0].url,d.image);
+        assert.ok(html.includes("Share recipe") && html.includes("Copy recipe link"));
+        const parsed=extractJsonLdRecipe(html).recipe;
+        assert.deepEqual(parsed.ingredients.map(item=>[item.qty,item.name].filter(Boolean).join(" ")),d.ingredients);
+        assert.deepEqual(parsed.steps,d.steps);
+        for(const i of d.steps.keys()) assert.ok(html.includes('id="step-'+(i+1)+'"'));
+    }
+});
+
+test("sharing sends only public title and URL and handles unsupported clients", async t=>{
+    const {RecipeHandoff}=require('../src/components/flav/RecipeHandoff');
+    const url="https://flav.app/cook/greek-chickpea-pitas",title="Greek chickpea salad pitas";
+    const events=[];
+    t.mock.method(React,'useState',initial=>[initial,v=>events.push(v)]);
+    const share=RecipeHandoff({url,title,campaign:"web-pitas"}).props.children[0].props.children[1].props.onClick;
+    const original=Object.getOwnPropertyDescriptor(globalThis,"navigator");
+    t.after(()=>{ if(original)Object.defineProperty(globalThis,"navigator",original);else delete globalThis.navigator; });
+    Object.defineProperty(globalThis,"navigator",{configurable:true,value:{share:async payload=>events.push(payload)}});
+    await share();
+    assert.deepEqual(events.splice(0),["idle",{title,url},"shared"]);
+    navigator.share=async()=>{throw new DOMException("Canceled","AbortError")};
+    await share();
+    assert.deepEqual(events.splice(0),["idle"]);
+    delete navigator.share;
+    navigator.clipboard={writeText:async text=>events.push(text)};
+    await share();
+    assert.deepEqual(events.splice(0),["idle",url,"copied"]);
+    delete navigator.clipboard;
+    await share();
+    assert.deepEqual(events.splice(0),["idle","manual"]);
 });

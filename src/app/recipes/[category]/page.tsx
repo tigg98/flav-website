@@ -101,11 +101,12 @@ export default async function RecipeCategoryPage({ params }: Props) {
                 <section className="mx-auto max-w-5xl px-6 py-10">
                     <h2 className="text-3xl font-bold">Three dinners to try</h2>
                     <div className="mt-5 grid gap-4 md:grid-cols-3">
-                        {dinners.map(d => <Link key={d.slug} href={"/cook/" + d.slug} className="rounded-2xl bg-white p-5 shadow-sm">
+                        {dinners.slice(0, 3).map(d => <Link key={d.slug} href={"/cook/" + d.slug} className="rounded-2xl bg-white p-5 shadow-sm">
                             <strong>{d.title}</strong><p>{d.minutes} min · Serves 2</p>
                             <span className="fl-link">View recipe</span>
                         </Link>)}
                     </div>
+                    <Link href="/cook" className="fl-link mt-5 inline-block">All quick dinners for two</Link>
                 </section>
             )}
             {/* How Flav helps */}
