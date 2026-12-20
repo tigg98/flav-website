@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChatGPTPrompt } from "@/components/flav/ChatGPTPrompt";
 import { kitchenMetadata } from "@/lib/kitchen-metadata";
@@ -12,7 +13,8 @@ export async function generateMetadata({params}: Props) {
     const {slug} = await params;
     const d = dinners.find(item => item.slug === slug);
     if (!d) notFound();
-    return kitchenMetadata("/cook/" + slug, d.title + " for two in " + d.minutes + " minutes", d.description);
+    const meta = kitchenMetadata("/cook/" + slug, d.title + " for two in " + d.minutes + " minutes", d.description);
+    return { ...meta, openGraph: { ...meta.openGraph, images: [{ url: d.image, width: 1200, height: 900, alt: d.title }] } };
 }
 export default async function Dinner({params}: Props) {
     const {slug} = await params;
@@ -28,9 +30,8 @@ export default async function Dinner({params}: Props) {
             "@context":"https://schema.org","@type":"Recipe",name:d.title,description:d.description,url,
             author:{"@type":"Organization",name:"Flav",url:"https://flav.app"},
             recipeCategory:"Dinner",recipeYield:"2 servings",totalTime:"PT"+d.minutes+"M",
-            // Google needs a photo of the finished dish for recipe results. Set `image` on the
-            // dinner in src/lib/dinners.ts (a path under /public) and it is picked up here.
-            ...("image" in d && d.image ? {image:["https://flav.app"+d.image]} : {}),
+            // The photos in /public/images/cook are generated illustrations of each dish (1200 x 900).
+            image:["https://flav.app"+d.image],
             recipeIngredient:d.ingredients,
             recipeInstructions:d.steps.map((text,i)=>({"@type":"HowToStep",position:i+1,text,url:url+"#step-"+(i+1)})),
         }} />
@@ -38,6 +39,7 @@ export default async function Dinner({params}: Props) {
         <h1 className="fl-title">{d.title}</h1>
         <p>{d.description}</p>
         <RecipeHandoff url={url} campaign={"web-" + slug}/>
+        <Image src={d.image} alt={d.title} width={1200} height={900} priority sizes="(max-width: 672px) 100vw, 624px" className="w-full rounded-2xl" />
         <h2 className="text-xl font-bold">Ingredients</h2>
         <ul className="list-disc space-y-2 pl-5">{d.ingredients.map(line=><li key={line}>{line}</li>)}</ul>
         <h2 className="text-xl font-bold">Steps</h2>
