@@ -1,5 +1,9 @@
 import { appStoreUrl, FLAV } from "@/lib/flav-config";
-export const metadata = { title: "Save a ChatGPT recipe to Flav" };
+export const metadata = {
+    title: "Save a ChatGPT recipe to Flav",
+    description: "How to save a recipe from ChatGPT to your Flav cookbook on iPhone, and what to check if it doesn't show up.",
+    alternates: { canonical: "https://flav.app/chatgpt" },
+};
 export default function ChatGPTGuide() {
     return <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
         <p className="fl-eyebrow">Flav in ChatGPT</p>
