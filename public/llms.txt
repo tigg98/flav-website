@@ -50,5 +50,8 @@ Key facts:
 - [What do I do with hundreds of saved TikTok recipes I never cook?](https://flav.app/guides/saved-tiktok-recipes-never-cook-them): why saved videos don't get cooked, picking one for this week, getting it written down, giving it a night, shopping for it, and doing one a week
 - [Is there an app that makes a grocery list from TikTok recipes?](https://flav.app/guides/app-that-makes-a-grocery-list-from-tiktok-recipes): the two jobs the app has to do, what to check before you rely on one, the by-hand way with Reminders on iPhone, and what Flav saves in each case
 - [How do I cook a TikTok recipe hands-free, step by step with timers?](https://flav.app/guides/cook-a-tiktok-recipe-step-by-step-with-timers): numbered steps first, setting the iPhone screen to stay on longer, asking Siri for timers, one step at a time, and Flav's Cook Mode
-- [All guides](https://flav.app/guides): the twenty-two guides on one page
+- [What's an alternative to Paprika or ReciMe for saving recipes from TikTok videos?](https://flav.app/guides/alternatives-to-paprika-or-recime-for-tiktok-recipes): what Paprika's and ReciMe's own pages say about TikTok, checked December 2026, the reasons to switch, testing an alternative with two videos, where Flav fits and when it doesn't
+- [What is the best way to save TikTok recipes on iPhone?](https://flav.app/guides/best-way-to-save-tiktok-recipes-on-iphone): saving the video, screenshots, a note and a recipe app compared by what you have at the stove, and how to pick
+- [How do I keep recipes from TikTok and recipe websites in one place?](https://flav.app/guides/keep-tiktok-and-website-recipes-in-one-place): one home, the same shape for every recipe, keeping the link, what to do when a dish is in both places, a folder in Notes or Flav
+- [All guides](https://flav.app/guides): the twenty-five guides on one page
 - [App Store listing](https://apps.apple.com/us/app/flav/id6759994122)
