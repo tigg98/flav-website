@@ -37,6 +37,7 @@ const cols = [
         title: "Help",
         links: [
             { href: "/support", label: "Support" },
+            { href: "/recipe-emails", label: "Recipe emails" },
             { href: "/privacy", label: "Privacy" },
             { href: "/terms", label: "Terms" },
         ],
