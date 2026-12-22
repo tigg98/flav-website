@@ -119,5 +119,73 @@ export const quickDinners = [
         description: "Chopped dill pickles bring salt and crunch to a creamy chickpea mash. Toast the bread well so it holds the generous topping.",
         ingredients: ["1 can (15 oz) chickpeas, drained and rinsed", "2 dill pickle spears", "2 tbsp mayonnaise", "1 tsp Dijon mustard", "1 tbsp chopped fresh dill", "4 slices sourdough", "1 small tomato"],
         steps: ["Toast the bread until deeply golden. Meanwhile pat the pickles dry and dice them finely.", "Coarsely mash chickpeas with mayonnaise and mustard. Fold in the pickles and dill, keeping some chickpeas whole.", "Slice the tomato thinly. Spread the mash to the edges of the toast and layer tomato slices on top. Serve two slices each."]
+    },
+    {
+        "slug": "tomato-tortellini",
+        "title": "Creamy tomato tortellini soup",
+        "minutes": 15,
+        "method": "One pot",
+        "description": "Cook refrigerated cheese tortellini right in the tomato broth. A splash of cream softens the acidity and a handful of spinach wilts in the last minute.",
+        "ingredients": [
+            "1 tsp olive oil",
+            "1 garlic clove, minced",
+            "1 cup crushed tomatoes",
+            "2 cups low-sodium vegetable broth",
+            "9 oz refrigerated cheese tortellini",
+            "2 cups baby spinach",
+            "3 tbsp heavy cream",
+            "2 tbsp grated Parmesan",
+            "¼ tsp black pepper"
+        ],
+        "steps": [
+            "Warm the oil in a medium saucepan over medium heat. Stir in the garlic for 30 seconds, just until fragrant.",
+            "Add tomatoes and broth. Cover and bring to a boil. Stir in the tortellini, reduce to a gentle boil and cook uncovered for the time on the package, usually 3 to 5 minutes.",
+            "Stir in the spinach until wilted. Turn off the heat before adding the cream so the broth stays smooth. Divide into two bowls and finish with Parmesan and pepper."
+        ]
+    },
+    {
+        "slug": "pear-brie-melts",
+        "title": "Pear and Brie grilled cheese",
+        "minutes": 15,
+        "method": "One skillet",
+        "description": "Thin slices of firm pear keep a little snap inside these golden sourdough melts. Sandwich the arugula between layers of Brie so the filling stays put.",
+        "ingredients": [
+            "4 slices sourdough",
+            "1 tbsp soft butter",
+            "2 tsp Dijon mustard",
+            "4 oz Brie, thinly sliced",
+            "1 small firm pear, cored",
+            "1 handful arugula",
+            "⅛ tsp black pepper"
+        ],
+        "steps": [
+            "Cut the pear into thin slices. Butter one side of each slice of bread. Turn the slices butter-side down and spread the other sides with mustard.",
+            "Divide the Brie among the four slices. Layer the pear, arugula and pepper over two, then close the sandwiches with the buttered sides facing out.",
+            "Set both in a wide skillet over medium-low heat. Cover for 3 minutes, then uncover and turn when golden. Cook for another 3 to 4 minutes until the Brie melts. Rest for a minute before cutting."
+        ]
+    },
+    {
+        "slug": "lemon-kale-beans",
+        "title": "Lemon butter beans with kale",
+        "minutes": 15,
+        "method": "One skillet",
+        "description": "Crush a few butter beans against the pan to make a creamy sauce without a blender. Serve the lemony greens and beans with crunchy toast for dipping.",
+        "ingredients": [
+            "1 tbsp olive oil",
+            "2 garlic cloves, sliced",
+            "3 cups thinly sliced kale, stems removed",
+            "1 can (15 oz) butter beans, rinsed and drained",
+            "¾ cup vegetable broth",
+            "2 thick slices country bread",
+            "1 tbsp butter",
+            "½ lemon",
+            "3 tbsp grated Parmesan",
+            "¼ tsp black pepper"
+        ],
+        "steps": [
+            "Heat oil in a wide skillet over medium heat. Stir the garlic for 30 seconds. Add kale and 2 tablespoons of broth. Cover for 3 minutes to soften.",
+            "Add the beans and remaining broth. Mash about a quarter of the beans with a spoon and simmer uncovered for 5 minutes, stirring occasionally. Toast the bread while the beans simmer.",
+            "Take the skillet off the heat. Stir in butter, a teaspoon of lemon zest and a tablespoon of juice. Finish with Parmesan and pepper. Serve with the toast."
+        ]
     }
 ];

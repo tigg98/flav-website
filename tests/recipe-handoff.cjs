@@ -6,7 +6,7 @@ const {renderToStaticMarkup:render}=require("react-dom/server"), React=require("
 const {extractJsonLdRecipe}=require('../src/lib/try/jsonld');
 const page=require('../src/app/cook/[slug]/page');
 (async()=>{
-const slugs=page.generateStaticParams();assert.equal(slugs.length,23);assert.equal(new Set(slugs.map(d=>d.slug)).size,slugs.length)
+const slugs=page.generateStaticParams();assert.equal(slugs.length,26);assert.equal(new Set(slugs.map(d=>d.slug)).size,slugs.length)
 for(const params of slugs){
  const html=render(await page.default({params:Promise.resolve(params)}));
  const result=extractJsonLdRecipe(html).recipe;
@@ -60,7 +60,10 @@ test("public recipes have working previews, share controls and step links",async
         assert.equal(preview.width,1200);
         assert.equal(preview.height,900);
         assert.equal(meta.twitter.images[0].url,d.image);
-        assert.ok(html.includes("Share recipe") && html.includes("Copy recipe link"));
+        const copyInstall = ["tomato-ricotta-gnocchi","miso-mushroom-udon","kimchi-fried-rice","lemon-pea-orzo"].includes(d.slug);
+        assert.ok(html.includes("Share recipe"));
+        assert.equal(html.includes("Copy recipe link"), !copyInstall);
+        assert.equal(html.includes("Copy recipe and get Flav for iPhone"), copyInstall);
         const parsed=extractJsonLdRecipe(html).recipe;
         assert.deepEqual(parsed.ingredients.map(item=>[item.qty,item.name].filter(Boolean).join(" ")),d.ingredients);
         assert.deepEqual(parsed.steps,d.steps);
