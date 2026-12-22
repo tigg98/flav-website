@@ -105,3 +105,38 @@ test("sharing sends only public title and URL and handles unsupported clients", 
     await share();
     assert.deepEqual(events.splice(0),["idle","manual"]);
 });
+
+test("two-night meal planner has correct grocery totals and an optional ChatGPT handoff", () => {
+    const planner = require("../src/app/chatgpt/meal-plan/page");
+    const {pairs} = require("../src/app/chatgpt/meal-plan/pairs");
+    assert.equal(planner.metadata.alternates.canonical, "/chatgpt/meal-plan");
+    const html = render(planner.default());
+    assert.equal(pairs.length,3);
+    assert.deepEqual(pairs.map(p=>p.groups[0].items), [
+        ["2 pints cherry tomatoes","3 garlic cloves","3 tbsp olive oil"],
+        ["2½ cups vegetable broth","3 garlic cloves","2 tbsp olive oil"],
+        ["2 tbsp soy sauce","2 tbsp + 2 tsp rice vinegar"],
+    ]);
+    const seen=new Set();
+    let checks=0;
+    for(const {groups,meals,prompt} of pairs){
+        assert.equal(meals.length,2);
+        assert.ok(prompt.includes("Do not save anything."));
+        for(const dish of meals) {
+            seen.add(dish.slug);
+            assert.ok(html.includes('href="/cook/'+dish.slug+'"'));
+            for(const line of [...dish.ingredients,...dish.steps]) assert.ok(prompt.includes(line));
+        }
+        const count=groups.flatMap(g=>g.items).length;
+        assert.equal(count,meals.flatMap(d=>d.ingredients).length-groups[0].items.length);
+        checks+=count;
+    }
+    assert.equal(seen.size,6);
+    assert.equal(html.split('type="checkbox"').length-1,checks);
+    assert.equal(html.split('Copy prompt').length-1,3);
+    assert.ok(html.includes('href="/chatgpt#save-edits"') && html.includes('href="/pricing"'));
+    if(process.env.NEXT_PUBLIC_ASC_PROVIDER_TOKEN) assert.ok(html.includes('ct=web-gpt-plan'));
+    const parent=render(guide.default());
+    assert.ok(parent.includes('id="save-edits"') && parent.includes('href="/chatgpt/meal-plan"'));
+    assert.ok(parent.includes('Add → Write it down') && parent.includes('Save to cookbook'));
+});

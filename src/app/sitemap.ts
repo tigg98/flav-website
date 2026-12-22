@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             : []),
         { route: '/cook', changeFrequency: 'monthly', priority: 0.8 },
         ...dinners.map(d => ({ route: '/cook/' + d.slug, changeFrequency: 'monthly' as const, priority: 0.8 })),
+        { route: '/chatgpt/meal-plan', changeFrequency: 'monthly', priority: 0.7 },
         { route: '/chatgpt', changeFrequency: 'monthly', priority: 0.7 },
         { route: '/try', changeFrequency: 'monthly', priority: 0.8 },
         { route: '/guides', changeFrequency: 'weekly', priority: 0.8 },

@@ -13,11 +13,17 @@ export default function ChatGPTGuide() {
         <p className="fl-eyebrow">Flav in ChatGPT</p>
         <h1 className="fl-title">Save a ChatGPT recipe to your iPhone</h1>
         <p>Keep the version you settled on, including the ingredient swaps and serving size. Open it later in Flav for step-by-step cooking.</p>
+        <p>Starting from scratch? <Link className="fl-link" href="/chatgpt/meal-plan">Pick two dinners with a grocery list and a ChatGPT prompt</Link>.</p>
+        <h2 id="save-edits" className="scroll-mt-24 text-xl font-bold">How to save your edited recipe</h2>
         <ol className="list-decimal space-y-3 pl-5">
             <li><a className="fl-link" href={appStoreUrl("web-chatgpt")}>Get Flav for iPhone</a> and sign in. Check your account under You.</li>
             <li>In ChatGPT, open Apps and look for Flav. If available, connect with that same account and review the permissions.</li>
             <li>In the conversation with your recipe, send the prompt below. Each save makes a new private copy and counts toward the {FLAV.freeImportsPerMonth} monthly imports on the free plan.</li>
         </ol>
+        <details className="fl-card p-4">
+            <summary className="cursor-pointer font-bold">Can’t find Flav in ChatGPT Apps?</summary>
+            <p className="mt-3">Ask ChatGPT to show the final recipe with servings, ingredient amounts and numbered steps. In Flav on iPhone, tap Add → Write it down. Enter the recipe, check the amounts and tap Save to cookbook. You can do this without connecting ChatGPT.</p>
+        </details>
         <ChatGPTPrompt source="existing" prompt="Save the latest version of this recipe to my Flav cookbook. Keep the serving size, ingredient amounts and all the steps we agreed on." />
         <section className="flex flex-col gap-4" aria-labelledby="two-dinners">
             <h2 id="two-dinners" className="text-xl font-bold">Two dinners, one wedge of Parmesan</h2>
