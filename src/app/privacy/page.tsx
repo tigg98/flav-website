@@ -14,7 +14,7 @@ export default function PrivacyPage() {
             <div className="max-w-3xl mx-auto prose prose-neutral prose-headings:font-bold">
                 <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
                 {/* CONFIRM before publishing: November 29, 2026 is the date of this draft. Set "Last updated" to the day the policy really goes live. */}
-                <p className="text-[var(--color-neutral-500)] mb-8">Last updated: November 29, 2026</p>
+                <p className="text-[var(--color-neutral-500)] mb-8">Last updated: December 21, 2026</p>
 
                 <p>
                     This Privacy Policy describes how Tig Tech LLC (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, and shares
@@ -41,6 +41,15 @@ export default function PrivacyPage() {
                     <li><strong>Links You Import:</strong> The TikTok link or recipe page link you give Flav when you import a recipe.</li>
                     <li><strong>Communications:</strong> Support requests and other messages you send us.</li>
                 </ul>
+
+                <h3>Optional Flav+ feedback</h3>
+                <p>
+                    If you turn off automatic renewal, we may ask why in Flav+. We check your Flav account and Apple subscription to decide whether to offer this question.
+                    We record whether your account was offered the question and whether it answered so we only ask once. We remove these flags when you delete your account.
+                    You can skip the question without sending a reason. If you tap Send feedback, we process your choice with your account and subscription details and add it to a category total to improve Flav+.
+                    The feedback tables keep the totals separately from your account and do not keep a list of individual answers. Category totals remain after account deletion.
+                    Your answer never changes your subscription or access.
+                </p>
 
                 <h3>Information From Apple and Google</h3>
                 {/* CONFIRM before publishing: is any Stripe subscription from Flav 1.1 (Verified or Pro) still live? If yes, Stripe still handles payments for those customers and has to be named here and in section 5. This draft removes Stripe. The website code still has Stripe checkout and webhook routes. */}
