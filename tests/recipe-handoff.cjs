@@ -25,6 +25,18 @@ console.log('Handoff round-trip passed')
 const {test}=require("node:test");
 const guide = require("../src/app/chatgpt/page");
 const hub = require("../src/app/cook/page");
+test("two-night guide uses available recipes, shared ingredients and a direct fallback", () => {
+    const html=render(guide.default());
+    const {dinners}=require("../src/lib/dinners");
+    for(const slug of ["tomato-tortellini","lemon-kale-beans"]){
+        const dish=dinners.find(d=>d.slug===slug);
+        assert.equal(dish.minutes,15);
+        for(const ingredient of ["garlic","broth","Parmesan"]) assert.ok(dish.ingredients.join(" ").includes(ingredient));
+        assert.ok(html.includes('href="/cook/'+slug+'"') && html.includes(dish.title));
+    }
+    assert.match(html,/open the original recipe directly in Flav/);
+    assert.ok(html.includes('href="/pricing"') && html.includes("free monthly limit"));
+});
 test("guide and dinner hub are linked and use distinct canonical paths", () => {
     assert.equal(guide.metadata.alternates.canonical,"/chatgpt");
     assert.equal(hub.metadata.alternates.canonical,"/cook");
