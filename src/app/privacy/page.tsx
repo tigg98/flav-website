@@ -13,8 +13,7 @@ export default function PrivacyPage() {
         <div className="container-main py-16">
             <div className="max-w-3xl mx-auto prose prose-neutral prose-headings:font-bold">
                 <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
-                {/* CONFIRM before publishing: November 29, 2026 is the date of this draft. Set "Last updated" to the day the policy really goes live. */}
-                <p className="text-[var(--color-neutral-500)] mb-8">Last updated: December 21, 2026</p>
+                <p className="text-[var(--color-neutral-500)] mb-8">Last updated: December 25, 2026</p>
 
                 <p>
                     This Privacy Policy describes how Tig Tech LLC (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, and shares
@@ -41,6 +40,20 @@ export default function PrivacyPage() {
                     <li><strong>Links You Import:</strong> The TikTok link or recipe page link you give Flav when you import a recipe.</li>
                     <li><strong>Communications:</strong> Support requests and other messages you send us.</li>
                 </ul>
+
+                <h3>Optional first-run analytics</h3>
+                <p>
+                    In versions of Flav that offer &ldquo;Share first-run steps&rdquo;, the switch is off by default. You can use Flav without turning it on.
+                    If you opt in, we record the time you opt in during your first visit, the time and method of your first sign-in attempt (Apple, Google or email),
+                    and when the app receives a sign-in session if you sign in within the next 24 hours. If you switch methods, a successful sign-in
+                    still counts under your first choice. This helps us find out where people get stuck before creating a profile.
+                </p>
+                <p>
+                    Flav sends these steps and their timestamps to Supabase using a random code stored on your device.
+                    The code connects the steps across launches and delivery retries. These reports do not include your account ID, email,
+                    username, password or recipes. We do not use them for advertising or match them to individual App Store downloads.
+                    See section 7 for how to turn sharing off and request deletion.
+                </p>
 
                 <h3>Optional Flav+ feedback</h3>
                 <p>
@@ -175,6 +188,7 @@ export default function PrivacyPage() {
                 {/* CONFIRM before publishing: what email does Flav actually send (sign-in, account notices, marketing)? The "promotional communications (with your consent)" line is carried over from the January 8 policy. */}
                 <ul>
                     <li>Provide, maintain, and improve the Service</li>
+                    <li>Measure setup completion using the optional first-run steps described above. Separately, we use account IDs to compare registrations, recipe saves and purchase records, and report totals to understand how people use Flav and subscribe to Flav+.</li>
                     <li>Sign you in and keep your recipes, grocery lists, and meal plans available to you</li>
                     <li>Import the links you give us and write recipes from them</li>
                     <li>Count imports, and recipes saved from ChatGPT, against the free plan&apos;s monthly limit, and turn Flav+ on when Apple tells us you bought it</li>
@@ -204,7 +218,7 @@ export default function PrivacyPage() {
 
                 <h3>Service Providers</h3>
                 <ul>
-                    <li><strong>Supabase:</strong> Database, sign-in, and file storage, in the United States.</li>
+                    <li><strong>Supabase:</strong> Database, sign-in, file storage and optional first-run analytics storage in the United States.</li>
                     <li><strong>Vercel:</strong> Website hosting.</li>
                     <li><strong>Cloudflare:</strong> Network services.</li>
                     <li><strong>Anthropic:</strong> AI processing. Its Claude models write recipes from the text of the pages you import.</li>
@@ -215,7 +229,15 @@ export default function PrivacyPage() {
 
                 <h2>7. Data Retention and Deletion</h2>
                 <p>
-                    We retain your personal information for as long as your account is active or as needed to provide you
+                    <strong>First-run analytics.</strong> Flav can retry delivery for up to seven days. We keep the steps separately from your account
+                    and remove them in an hourly cleanup after 90 days. You can request earlier deletion by turning off &ldquo;Share first-run steps&rdquo;
+                    on the launch screen or in Settings on the same device. The app also requests deletion when you delete your account in the app on that device.
+                    If you are offline, reopen Flav while connected so the request can reach us. Uninstalling alone does not send a request.
+                    After receiving a request, we remove those steps and keep the random code in a deletion record for eight days, until the next hourly cleanup,
+                    to prevent delayed messages from restoring them.
+                </p>
+                <p>
+                    We retain your account information for as long as your account is active or as needed to provide you
                     the Service. If you delete your account, we will delete your personal information within 30 days, except
                     as required by law or for legitimate business purposes.
                 </p>
