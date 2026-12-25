@@ -55,6 +55,19 @@ export default function PrivacyPage() {
                     See section 7 for how to turn sharing off and request deletion.
                 </p>
 
+                <h3>Optional recipe emails and Flav+ offers</h3>
+                <p>
+                    If you sign up, we may send up to three emails during your first week with recipes, cookbook tips and Flav+ offers.
+                    We use your account ID and verified email address to record your choice and send the emails through Resend.
+                    We use your account creation date and the number of recipes you save to decide when to offer the signup and which emails to send.
+                    We check subscription and purchase records to exclude paid accounts and previous purchasers.
+                </p>
+                <p>
+                    You can decline the invitation or unsubscribe using the link in an email. We record dismissals and delivery status
+                    and keep unsubscribed addresses on a suppression list to prevent further promotional emails.
+                    Your choice is separate from first-run analytics and does not affect access to Flav.
+                </p>
+
                 <h3>Optional Flav+ feedback</h3>
                 <p>
                     If you turn off automatic renewal, we may ask why in Flav+. We check your Flav account and Apple subscription to decide whether to offer this question.
@@ -71,8 +84,22 @@ export default function PrivacyPage() {
                     <li><strong>Sign-In:</strong> If you sign in with Apple or with Google, that company handles the sign-in and confirms to us who you are.</li>
                 </ul>
 
+                <h3>When you use Sign in with Google</h3>
+                <p>
+                    Flav requests basic profile and email access. We do not ask Google for access to your phone number.
+                    Google uses an account identifier to record permissions and may estimate your general location from your IP address to prevent fraud.
+                    The sign-in software also sends its version and information about its operating environment to Google.
+                </p>
+                <p>
+                    Google lists name, email address, phone number and approximate location as information its sign-in software may use
+                    to provide the service. It lists account identifiers and other data for functionality and analytics,
+                    and device identifiers and other usage data for analytics. Google describes these categories as linked to your identity
+                    and does not flag them for advertising tracking. What Google processes can differ from what it shares with Flav.
+                    See <a href="https://developers.google.com/identity/sign-in/ios/app-privacy">Google&apos;s sign-in disclosures</a>
+                    {" "}and <a href="https://policies.google.com/privacy">Google&apos;s privacy policy</a>.
+                </p>
+
                 <h3>Information Collected Automatically</h3>
-                {/* CONFIRM before publishing: does the app run any analytics or crash reporting SDK, and which one? If yes, name it in section 6. Usage Data and Diagnostics below are worded from the App Store privacy label only. */}
                 {/* CONFIRM before publishing: are push notification tokens collected in 2.0? If yes, add them under Identifiers. Also confirm which identifiers the app really holds (account ID only, or a device ID too). */}
                 {/* CONFIRM before publishing: the January 8 policy also listed unique device identifiers, mobile network information, and general location based on IP address. This draft drops them because the App Store privacy label has no Location category and the fact list does not mention them. Add back anything the app really collects. "Device type and operating system version" under Diagnostics is carried over from that policy and is not on the fact list either. */}
                 <ul>
@@ -81,11 +108,6 @@ export default function PrivacyPage() {
                     <li><strong>Diagnostics:</strong> Technical information about errors and performance in the app. This can include your device type and operating system version.</li>
                     <li><strong>IP Address:</strong> Our servers and service providers receive your IP address when the app or the website connects to them, as any internet service does. We do not collect precise location.</li>
                 </ul>
-                <p>
-                    The App Store privacy label for Flav lists these kinds of data as linked to you: Purchases, Contact Info,
-                    User Content, Identifiers, Usage Data, and Diagnostics. The lists above describe that data.
-                </p>
-
                 <h3>On the Website</h3>
                 {/* CONFIRM before publishing: the website code still loads PostHog when NEXT_PUBLIC_POSTHOG_KEY is set (src/components/PostHogProvider.tsx). The live bundle had no key on November 28. Confirm it stays unset, or this section is wrong. */}
                 {/* CONFIRM before publishing: /login, /signup and /waitlist from 1.1 still answer on the live site. Sign-in there sets a cookie and the waitlist form stores an email address. Either take them down or describe them here. The cookie sentence below comes from the site code (src/middleware.ts), not from the fact list. */}
@@ -185,10 +207,10 @@ export default function PrivacyPage() {
 
                 <h2>5. How We Use Your Information</h2>
                 <p>We use the information we collect to:</p>
-                {/* CONFIRM before publishing: what email does Flav actually send (sign-in, account notices, marketing)? The "promotional communications (with your consent)" line is carried over from the January 8 policy. */}
                 <ul>
                     <li>Provide, maintain, and improve the Service</li>
                     <li>Measure setup completion using the optional first-run steps described above. Separately, we use account IDs to compare registrations, recipe saves and purchase records, and report totals to understand how people use Flav and subscribe to Flav+.</li>
+                    <li>Use email addresses to exclude test and internal accounts from our reports. This check is separate from the optional first-run events, which contain no email address.</li>
                     <li>Sign you in and keep your recipes, grocery lists, and meal plans available to you</li>
                     <li>Import the links you give us and write recipes from them</li>
                     <li>Count imports, and recipes saved from ChatGPT, against the free plan&apos;s monthly limit, and turn Flav+ on when Apple tells us you bought it</li>
@@ -274,7 +296,7 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                     The personal information we collect is listed in section 1: account and contact information, your
-                    content, purchase records from Apple, identifiers, usage data, and diagnostics. We collect it from you,
+                    content, purchase records from Apple, identifiers, usage data, diagnostics and the information Google may process during sign-in, including approximate location. We collect it from you,
                     from your device, and from Apple and Google. We use it for the purposes in section 5. We disclose it to the
                     service providers in section 6 and in the other cases listed there. To make a request, contact us at
                     privacy@flav.app.
